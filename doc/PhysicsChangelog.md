@@ -5,6 +5,47 @@ One entry per implementation commit, newest first, written by the `physics-chang
 [`PhysicsAndNumerics.md`](PhysicsAndNumerics.md). Commits up to `5837ad2` (2026-10-13) are
 summarised in its §7.
 
+## 2026-11-23 — fix: evaporation kernel at the particle temperature (staged)
+
+**Area:** particles: evaporation (reversible condensation)
+
+**What changed (physics):** the evaporation term reused the condensation kernel, whose mean
+relative speed is at the gas $T$, while the saturation concentration is at $T_p$. The emission
+of a particle therefore depended on the surrounding gas temperature. The kernel speed of the
+evaporation term is now evaluated at $T_p$ (Hertz–Knudsen: the particle emits at its own
+temperature). Condensation is unchanged (molecules arrive from the gas at $T$).
+
+**Equations:** per condensing species $k$ with matching phase $i$ [kmol m⁻³ s⁻¹]
+
+$$
+R_k = n_p\Big[\beta_{kp}(T)\,c_k - \beta_{kp}(T_p)\,a_i\,c_{sat,k}(T_p)\,e^{K}\Big],\qquad
+\beta_{kp}(\Theta) = \tfrac{\pi}{4}(d_p+d_k)^2\sqrt{\frac{8k_B\Theta}{\pi\mu_{kp}}}
+$$
+
+with $K = 4\sigma v_{m,k}/(d_pk_BT_p)$, $c_{sat,k} = p_{sat,k}(T_p)/(R_uT_p)$. Old form:
+$\beta_{kp}(T)$ in both terms, i.e. evaporation lower by $\sqrt{T/T_p}$. Per unit area the new
+evaporation flux is $p_{sat}e^K/\sqrt{2\pi\mu_{kp}k_BT_p}$, the Hertz–Knudsen flux with unit
+coefficient, on the hard-sphere area $\pi(d_p+d_k)^2$ and with the reduced mass.
+
+**Discretisation / numerics:** production operator, per grid point; implemented as
+$\beta_{kp}(T_p) = \beta_{kp}(T)\sqrt{T_p/T}$. No new option.
+
+**Conservation & units:** unchanged; mass exact (the same $R^{ev}_k$ enters $Y_k$, $M_M$, $M_O$),
+evaporated molecules carry $h_k(T_p)$ out of $H$. Net exchange now vanishes at
+$p_k/\sqrt{T} = a_i p_{sat,k}(T_p)e^K/\sqrt{T_p}$ (Hertz–Knudsen), before at $p_k/T = a_ip_{sat,k}(T_p)e^K/T_p$.
+
+**Code:** `sourceSystem.cpp::computeCondensationRates`; `Particles(evaporation=True)`.
+
+**Verification:** build and test suites pass (pre-existing failure
+`DiffusionSystemTest.CylindricalCoordinates` unrelated). Without particle energy $T_p \equiv T$
+is assigned exactly, so $\sqrt{T_p/T} = 1$ and results are bit-identical. Energy jet,
+capped candidates (a), (b), (c′) (`jet_grid.py`, 3000 Pa, $T_p - T \approx 500$–600 K):
+$T_p - T$ at 2–8 mm −4 to −11 K, particles gone 0.6–0.7 mm earlier (8.6 → 7.9, 8.3 → 7.7,
+8.6 → 8.0 mm), $d_{p,max}$ −0.02 to −0.03 nm.
+
+**Limits / open points:** affects steady state as well as transients, only with
+`energy=True`. Evaporation/condensation coefficients stay 1; the bimodal model has no evaporation.
+
 ## 2026-11-20 — feat: prescribed radial strain profile for the impinging jet (staged)
 
 **Area:** BC / config: impinging jet, tangential momentum

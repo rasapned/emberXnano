@@ -168,9 +168,9 @@ struct ParticleOptions
 
     //! [particles.evaporation] Reversible condensation: species c with a
     //! matching particle phase condPhase[c] (index into phaseRatio, -1 =
-    //! none: condensation only) also evaporates, at the collision rate times
-    //! its saturation concentration over the bulk phase, times the activity
-    //! of the phase (lever-rule weight) and the Kelvin factor
+    //! none: condensation only) also evaporates, at the collision rate (speed
+    //! at T_p) times its saturation concentration over the bulk phase at T_p,
+    //! times the activity of the phase (lever-rule weight) and the Kelvin factor
     //! exp(4 sigma v_m / (d_p k_B T_p)). condLnPsat (row-major, nCond x nT,
     //! on particleThermoT) holds ln(p_sat [Pa]); condMolarVolume [m^3 per
     //! molecule] is v_m in the phase; sigma = surfaceTensionA -

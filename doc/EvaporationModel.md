@@ -20,12 +20,18 @@ collision rate. Evaporation makes this process reversible.
 Net rate for gas species $k$ [kmol m⁻³ s⁻¹]:
 
 $$
-R_k = \beta_{kp}\,n_p\Big[\,c_k \;-\; a_i\,c_{sat,k}(T_p)\,\exp\!\Big(\frac{4\sigma(T_p)\,v_{m,k}}{\tilde d_p\,k_B T_p}\Big)\Big]
+R_k = n_p\Big[\,\beta_{kp}(T)\,c_k \;-\; \beta_{kp}(T_p)\,a_i\,c_{sat,k}(T_p)\,\exp\!\Big(\frac{4\sigma(T_p)\,v_{m,k}}{\tilde d_p\,k_B T_p}\Big)\Big]
 $$
+
+Condensation uses the kernel at the gas temperature (molecules arrive from the gas),
+evaporation at the particle temperature (the particle emits): this is the Hertz–Knudsen
+flux with unit coefficients and the hard-sphere area and reduced mass of the kernel.
+Until 2026-11-23 both terms used $\beta_{kp}(T)$, which made evaporation low by
+$\sqrt{T/T_p}$ when $T_p \neq T$.
 
 | Symbol | Meaning |
 |---|---|
-| $\beta_{kp} = \frac{\pi}{4}(d_p+d_k)^2\sqrt{8k_BT/(\pi\mu_{kp})}$ | free-molecular gas–particle collision kernel at the **gas** temperature $T$; $\mu_{kp}$ reduced mass, $d_k$ from the mechanism's transport data; sticking/evaporation coefficient = 1 |
+| $\beta_{kp}(T) = \frac{\pi}{4}(d_p+d_k)^2\sqrt{8k_BT/(\pi\mu_{kp})}$ | free-molecular gas–particle collision kernel, at the gas $T$ for condensation and at $T_p$ for evaporation; $\mu_{kp}$ reduced mass, $d_k$ from the mechanism's transport data; sticking/evaporation coefficient = 1 |
 | $n_p$ | particle number density [m⁻³] |
 | $c_k$ | gas concentration [kmol/m³] |
 | $i$ | particle phase with the same O/Fe ratio as $k$: Fe$_n$ → Fe, FeO → FeO. Species without a matching phase (FeO$_2$) only condense |
@@ -84,10 +90,9 @@ particles disintegrate instead of shrinking to zero.
    both phases have activity 1. Here the surface is treated as a patchwork, with the evaporating
    area proportional to the phase fraction. Is this reasonable for nm particles? Are there
    core–shell or oxide-layer models for this?
-2. **Kinetic prefactor.** Evaporation uses the condensation kernel at gas $T$ (detailed balance
-   with the condensation term). The Hertz–Knudsen flux would use $T_p$, i.e.
-   $\propto\sqrt{T_p/m_k}$. Also: should evaporation/condensation coefficients < 1 be used, and
-   which values?
+2. **Kinetic prefactor.** Resolved 2026-11-23: evaporation now uses the kernel at $T_p$
+   (Hertz–Knudsen) instead of the gas $T$. Still open: should evaporation/condensation
+   coefficients < 1 be used, and which values?
 3. **Kelvin equation at 0.5–2 nm.** Bulk $\sigma$ and bulk thermo are used, with no Tolman or
    size-dependent correction. Which $\sigma(T)$ for Fe and FeO (liquid/solid)? The same $\sigma$
    is currently used for all phases.

@@ -482,9 +482,10 @@ void SourceSystem::computeCondensationRates(dvec& momentsQ, dvec& momentsD,
         }
 
         // Evaporation (detailed balance with the condensation above): the
-        // collision rate at the saturation concentration over the bulk phase
-        // at Tp, times the activity of that phase at the surface and the
-        // Kelvin factor of the curved surface.
+        // collision rate of the saturated vapour over the bulk phase at Tp
+        // (concentration and kernel speed at Tp, Hertz-Knudsen), times the
+        // activity of that phase at the surface and the Kelvin factor of the
+        // curved surface.
         int phase = pop->evaporation ? pop->condPhase[c] : -1;
         if (phase < 0) {
             continue;
@@ -501,7 +502,8 @@ void SourceSystem::computeCondensationRates(dvec& momentsQ, dvec& momentsD,
                         (dp * Cantera::Boltzmann * Tp);
         double cSat = condensationSaturationPressure(c, Tp, *pop) /
                       (Cantera::GasConstant * Tp); // [kmol/m^3]
-        double Rev = beta * nParticles * activity * cSat * exp(kelvin); // [kmol/m^3/s]
+        double betaEv = beta * sqrt(Tp / T); // kernel speed at Tp [m^3/s]
+        double Rev = betaEv * nParticles * activity * cSat * exp(kelvin); // [kmol/m^3/s]
 
         double dmM = dM * pop->metalWeight * Rev / rho;
         double dmO = dO * pop->oxygenWeight * Rev / rho;

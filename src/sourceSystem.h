@@ -79,8 +79,9 @@ public:
     //! terms of the condensing gas species: kinetic (hard-sphere,
     //! free-molecular) collisions of gas molecules with particles, sticking
     //! probability 1. With `options->evaporation`, the reverse (Kelvin
-    //! evaporation) goes to the moment destruction / species production
-    //! terms, plus the disintegration sink of N. Mass is conserved exactly.
+    //! evaporation, kernel speed at the particle temperature) goes to the
+    //! moment destruction / species production terms, plus the
+    //! disintegration sink of N. Mass is conserved exactly.
     void computeCondensationRates(dvec& momentsQ, dvec& momentsD,
                                   dvec& speciesQ, dvec& speciesD);
 

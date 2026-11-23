@@ -303,7 +303,9 @@ R_k = \frac{\pi}{4}(d_p+d_k)^2\sqrt{\frac{8k_BT}{\pi\mu_{kp}}}\;n_p\,c_k\,(\time
 $$
 
 With `evaporation=True` (2026-10-22) the rate is net: the reverse term
-$\beta_{kp}n_p\,a_i\,c_{sat,k}(T_p)\exp[4\sigma v_{m,k}/(d_pk_BT_p)]$ ($d_p \ge d_{min}$, §4.3) is
+$\beta_{kp}(T_p)\,n_p\,a_i\,c_{sat,k}(T_p)\exp[4\sigma v_{m,k}/(d_pk_BT_p)]$ ($d_p \ge d_{min}$, §4.3;
+$\beta_{kp}(T_p) = \beta_{kp}\sqrt{T_p/T}$, the kernel speed at the emitting particle's temperature,
+Hertz–Knudsen; since 2026-11-23) is
 subtracted for species whose O/metal ratio matches phase $i$ ($a_i$ lever-rule weight,
 $c_{sat,k} = (p^\circ/R_uT)\exp[(\Delta_Mg_i-g_k)/R_uT]$ tabulated from gas + condensed thermo,
 $\sigma = a_\sigma - b_\sigma T_p$, `surfaceTension`). Evaporated molecules carry $h_k(T_p)$;
@@ -602,6 +604,7 @@ Checks start at `tMin`.
 | 2026-11-17 | particles | optional cap of the surface rate coefficient at the hard-sphere gas–particle collision rate (`surfaceCollisionLimit`) |
 | 2026-11-19 | particles | independent populations (one moment block each, gas-coupled only); oxide collision nuclei and monomer-conversion nucleation $J = k_cc_k$; bimodal model (Fuchs kernel, fractal aggregates, two-sided sintering, condensation onto mode 2); single-mode `primaryDiameter` fractal collision diameter |
 | 2026-11-20 | BC/config | `ImpingingJet(strainProfile)`: prescribed $U(x)$, momentum equation not solved, $V$ from continuity; with $U^* = -(dm^*/dx)/(\beta\rho)$ it imposes an axial mass-flux profile $m^*$ |
+| 2026-11-23 | fix | evaporation kernel speed at $T_p$ instead of the gas $T$ (Hertz–Knudsen emission; was low by $\sqrt{T/T_p}$ with particle energy on) |
 
 ## 8. Known limitations / open points
 

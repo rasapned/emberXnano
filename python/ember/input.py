@@ -790,10 +790,11 @@ class Particles(Options):
 
     #: Make condensation reversible: each *condensationSpecies* whose O/metal
     #: ratio matches one of the *phases* also evaporates, at the same
-    #: collision rate times ``a * C_sat(T_p) * exp(4 sigma v_m / (d_p k_B
-    #: T_p))``, with C_sat from the saturation pressure of the molecule over
-    #: the bulk phase (gas thermo of the mechanism + condensed species of
-    #: *phases* from *thermoFile*, lowest Gibbs energy), the activity a = the
+    #: collision rate (with the molecular speed at T_p instead of the gas T)
+    #: times ``a * C_sat(T_p) * exp(4 sigma v_m / (d_p k_B T_p))``, with C_sat
+    #: from the saturation pressure of the molecule over the bulk phase (gas
+    #: thermo of the mechanism + condensed species of *phases* from
+    #: *thermoFile*, lowest Gibbs energy), the activity a = the
     #: lever-rule fraction of that phase in the particle, v_m the molecule's
     #: volume in the phase and the Kelvin factor of the curved surface.
     #: Species without a matching phase only condense. Requires the condensed
