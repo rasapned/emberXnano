@@ -499,7 +499,7 @@ void SourceSystem::computeCondensationRates(dvec& momentsQ, dvec& momentsD,
         // minParticleDiameter (floorParticleSize), otherwise it would grow
         // faster than d_p^2 shrinks and the rate would diverge as d_p -> 0.
         double kelvin = 4.0 * sigma * pop->condMolarVolume[c] /
-                        (dp * Cantera::Boltzmann * Tp);
+                        (dp * Cantera::Boltzmann * Tp) * kelvinTolmanFactor(dp, *pop);
         double cSat = condensationSaturationPressure(c, Tp, *pop) /
                       (Cantera::GasConstant * Tp); // [kmol/m^3]
         double betaEv = beta * sqrt(Tp / T); // kernel speed at Tp [m^3/s]

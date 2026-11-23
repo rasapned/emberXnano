@@ -73,10 +73,17 @@ double phaseActivity(double x, int phase, const ParticleOptions& opts);
 //! (T clamped to its range).
 double condensationSaturationPressure(size_t c, double T, const ParticleOptions& opts);
 
+//! Tolman correction of the Kelvin exponent 4 sigma v_m / (d k_B T) at
+//! diameter d [m]: with sigma(d) = sigma / (1 + 4 delta / d),
+//! d(sigma A)/dV = (2 sigma / r) * d (d + 6 delta) / (d + 4 delta)^2, which is
+//! returned (1 for opts.tolmanLength = 0).
+double kelvinTolmanFactor(double d, const ParticleOptions& opts);
+
 //! Equilibrium pressure [Pa] of the metal monomer over a nucleus of nAtoms
 //! metal atoms at temperature T [K]: p_sat over the pure-metal phase
 //! (opts.nucLnPsatMonomer) times the Kelvin factor
-//! exp(4 sigma v_1 / (d_n k_B T)), d_n = (6 nAtoms v_1 / pi)^(1/3).
+//! exp(4 sigma v_1 / (d_n k_B T) * kelvinTolmanFactor(d_n)),
+//! d_n = (6 nAtoms v_1 / pi)^(1/3).
 double nucleusEquilibriumPressure(int nAtoms, double T, const ParticleOptions& opts);
 
 //! Gas mean free path [m] from kinetic theory (Chapman-Enskog), evaluated

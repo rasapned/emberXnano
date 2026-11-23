@@ -421,6 +421,7 @@ cdef int _setParticleOptions(CxxParticleOptions* opts, particles, gas, general,
     sigmaA, sigmaB = particles.surfaceTension
     opts.surfaceTensionA = sigmaA
     opts.surfaceTensionB = sigmaB
+    opts.tolmanLength = particles.tolmanLength
 
     nucleation = particles.nucleation
     opts.nucEfficiency = 1.0

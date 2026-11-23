@@ -123,3 +123,16 @@ TEST(ParticleUtils, FractalCollisionDiameter)
     EXPECT_NEAR(fractalCollisionDiameter(3e-9, p) / (1e-9 * std::pow(27.0, 1 / 1.8)),
                 1.0, 1e-12);
 }
+
+TEST(ParticleUtils, KelvinTolmanFactor)
+{
+    ParticleOptions p;
+    EXPECT_EQ(kelvinTolmanFactor(0.7e-9, p), 1.0); // flat-surface sigma
+    p.tolmanLength = 0.14e-9;
+    // d(sigma A)/dV with sigma = sigma0 / (1 + 2 delta / r), by central difference in r
+    double r = 0.5e-9, h = 1e-15, delta = p.tolmanLength;
+    auto surfaceEnergy = [&](double rr) { return 4 * M_PI * rr * rr / (1 + 2 * delta / rr); };
+    double dEdV = (surfaceEnergy(r + h) - surfaceEnergy(r - h)) / (4 * M_PI * r * r * 2 * h);
+    EXPECT_NEAR(kelvinTolmanFactor(2 * r, p) / (dEdV * r / 2), 1.0, 1e-6);
+    EXPECT_NEAR(kelvinTolmanFactor(1e-9, p), 1.84 / (1.56 * 1.56), 1e-12);
+}

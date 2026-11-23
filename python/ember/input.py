@@ -806,6 +806,14 @@ class Particles(Options):
     #: ``(a, b)`` with sigma = a - b*T [J/m^2], T in K (default: iron).
     surfaceTension = Option((2.4152, 2.85e-4), level=1)
 
+    #: Tolman length delta [m] of the size-dependent surface tension
+    #: sigma(d) = sigma / (1 + 4 delta / d) in the Kelvin factors (evaporation
+    #: and the nucleation Kelvin limit). The Kelvin exponent is then the
+    #: consistent one, 4 sigma v_m / (d k_B T) * d (d + 6 delta) / (d + 4 delta)^2.
+    #: 0 = flat-surface sigma. Khrabry et al., Aerosol Sci. Technol. 59 (2025)
+    #: 743, fit MD free energies of Fe_2..Fe_100 with delta ~ 0.14 nm.
+    tolmanLength = FloatOption(0.0, min=0, level=1)
+
     #: Particle diameter [m] below which mass-removing surface reactions
     #: also remove particles (disintegration): N then decreases in
     #: proportion to the removed mass, keeping the particle size fixed.

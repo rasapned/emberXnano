@@ -232,8 +232,8 @@ Optional Kelvin limit (`NucleationChannel(kelvinLimit=True)`): each channel is m
 $\max(0, 1 - p_{eq}/p_1)$, $p_1$ the metal-monomer partial pressure and
 $p_{eq} = p_{sat,1}(T)\exp(4\sigma v_1/(d_n k_BT))$ the equilibrium pressure over a bulk
 pure-metal nucleus of $n_c$ atoms, $d_n = (6n_cv_1/\pi)^{1/3}$, $v_1 = W_1/(\rho_{p,0}N_A)$;
-$p_{sat,1}$ from the gas and phase-0 condensed Gibbs energies, $\sigma$ as for evaporation
-(`particleUtils.cpp::nucleusEquilibriumPressure`). Subcritical nuclei are not formed.
+$p_{sat,1}$ from the gas and phase-0 condensed Gibbs energies, $\sigma$ and the Tolman factor
+$\Phi_T(d_n)$ as for evaporation (`particleUtils.cpp::nucleusEquilibriumPressure`). Subcritical nuclei are not formed.
 
 **(b) Classical nucleation theory** (optional, `precursorSpecies`):
 
@@ -308,7 +308,10 @@ $\beta_{kp}(T_p) = \beta_{kp}\sqrt{T_p/T}$, the kernel speed at the emitting par
 Hertz–Knudsen; since 2026-11-23) is
 subtracted for species whose O/metal ratio matches phase $i$ ($a_i$ lever-rule weight,
 $c_{sat,k} = (p^\circ/R_uT)\exp[(\Delta_Mg_i-g_k)/R_uT]$ tabulated from gas + condensed thermo,
-$\sigma = a_\sigma - b_\sigma T_p$, `surfaceTension`). Evaporated molecules carry $h_k(T_p)$;
+$\sigma = a_\sigma - b_\sigma T_p$, `surfaceTension`). Optional Tolman correction
+(`tolmanLength` $\delta$, 2026-11-23): $\sigma(d) = \sigma/(1+4\delta/d)$, i.e. the Kelvin exponent is
+multiplied by $\Phi_T = d_p(d_p+6\delta)/(d_p+4\delta)^2$ (`kelvinTolmanFactor`; $\delta = 0$ →
+$\Phi_T = 1$). Evaporated molecules carry $h_k(T_p)$;
 evaporated mass below $1.1d_{min}$ removes $N$ as in (d).
 
 Sensitivity multipliers: `coagulationEnhancement` scales $\beta_c$ in (c),
@@ -605,6 +608,7 @@ Checks start at `tMin`.
 | 2026-11-19 | particles | independent populations (one moment block each, gas-coupled only); oxide collision nuclei and monomer-conversion nucleation $J = k_cc_k$; bimodal model (Fuchs kernel, fractal aggregates, two-sided sintering, condensation onto mode 2); single-mode `primaryDiameter` fractal collision diameter |
 | 2026-11-20 | BC/config | `ImpingingJet(strainProfile)`: prescribed $U(x)$, momentum equation not solved, $V$ from continuity; with $U^* = -(dm^*/dx)/(\beta\rho)$ it imposes an axial mass-flux profile $m^*$ |
 | 2026-11-23 | fix | evaporation kernel speed at $T_p$ instead of the gas $T$ (Hertz–Knudsen emission; was low by $\sqrt{T/T_p}$ with particle energy on) |
+| 2026-11-23 | particles | optional Tolman length in the Kelvin factors (evaporation, nucleation Kelvin limit): exponent × $d(d+6\delta)/(d+4\delta)^2$ |
 
 ## 8. Known limitations / open points
 

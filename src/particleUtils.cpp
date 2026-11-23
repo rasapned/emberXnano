@@ -160,13 +160,20 @@ double condensationSaturationPressure(size_t c, double T, const ParticleOptions&
     return interpolateLnTable(&opts.condLnPsat[c * opts.particleThermoT.size()], T, opts);
 }
 
+double kelvinTolmanFactor(double d, const ParticleOptions& opts)
+{
+    double delta = opts.tolmanLength;
+    return d * (d + 6.0 * delta) / ((d + 4.0 * delta) * (d + 4.0 * delta));
+}
+
 double nucleusEquilibriumPressure(int nAtoms, double T, const ParticleOptions& opts)
 {
     double v1 = opts.nucMonomerVolume;
     double dn = std::cbrt(6.0 * nAtoms * v1 / M_PI); // nucleus diameter [m]
     double sigma = opts.surfaceTensionA - opts.surfaceTensionB * T;
     return interpolateLnTable(opts.nucLnPsatMonomer.data(), T, opts) *
-           exp(4.0 * sigma * v1 / (dn * Cantera::Boltzmann * T));
+           exp(4.0 * sigma * v1 / (dn * Cantera::Boltzmann * T) *
+               kelvinTolmanFactor(dn, opts));
 }
 
 double particleTemperature(double H, double mM, double mO, double Tgas,

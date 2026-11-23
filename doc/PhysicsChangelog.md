@@ -5,6 +5,49 @@ One entry per implementation commit, newest first, written by the `physics-chang
 [`PhysicsAndNumerics.md`](PhysicsAndNumerics.md). Commits up to `5837ad2` (2026-10-13) are
 summarised in its §7.
 
+## 2026-11-23 — feat: optional Tolman length in the Kelvin factors (staged)
+
+**Area:** particles: evaporation, nucleation (Kelvin limit)
+
+**What changed (physics):** the Kelvin factor used the flat-surface $\sigma(T)$ also for
+0.5–2 nm particles (5–100 Fe atoms). Optionally, $\sigma$ now depends on size through a Tolman
+length $\delta$, as fitted to MD free energies of Fe$_2$–Fe$_{100}$ by Khrabry et al., Aerosol
+Sci. Technol. 59 (2025) 743 ($\delta \approx 0.14$ nm for Fe). Default $\delta = 0$ (unchanged).
+
+**Equations:** with $\sigma(d) = \sigma(T)/(1+4\delta/d)$ the surface energy $\sigma(d)\pi d^2$
+gives, per added molecule of volume $v_m$, the Kelvin exponent
+
+$$
+K = \frac{4\sigma v_m}{d\,k_BT}\;\Phi_T(d),\qquad \Phi_T = \frac{d\,(d+6\delta)}{(d+4\delta)^2}
+$$
+
+used in evaporation ($d = \tilde d_p = \max(d_p, d_{min})$, $T = T_p$) and in the nucleation
+Kelvin limit $p_{eq} = p_{sat,1}e^{K}$ ($d = d_n$, gas $T$). Old form: $\Phi_T = 1$. Note that
+$\Phi_T \neq 1/(1+4\delta/d)$: the latter would insert $\sigma(d)$ into the flat-surface formula
+without the $d\sigma/dV$ term.
+
+**Discretisation / numerics:** production operator, per point; `kelvinTolmanFactor` multiplies
+the exponent. $\delta = 0$ gives $\Phi_T = d^2/d^2 = 1$ exactly (bit-identical results).
+
+**Conservation & units:** unchanged; $\delta$ in m.
+
+**Code:** `particleUtils.cpp::kelvinTolmanFactor`, `nucleusEquilibriumPressure`;
+`sourceSystem.cpp::computeCondensationRates`; `Particles.tolmanLength`.
+
+**Verification:** `ParticleUtils.KelvinTolmanFactor` (gtest): $\Phi_T$ equals $d(\sigma A)/dV$
+by central difference to 1e-6; build and test suites pass (pre-existing failure
+`DiffusionSystemTest.CylindricalCoordinates`). At 1700 K, $\delta$ = 0.14 nm: $\Phi_T$ = 0.60 /
+0.76 / 0.87 at $d$ = 0.5 / 1 / 2 nm. Energy jet, capped candidates with 0.14 nm (vs 0):
+particles gone at 14.3 / 14.0 mm (7.7 / 8.0) in (b) / (c′), $d_{p,max}$ 2.0 / 2.5 nm (1.2),
+particle mass regrowing towards the wall to 5 / 9 % of the peak; (a) not steady at 185 ms,
+particles never vanish (regrow to 80 % of the peak at the wall); reference: particles stay at
+$d_{min}$, $T_p - T$ 902 K (596 K) from the reduced evaporative cooling. Gas Fe peak 3.4 → 2.5 ×10⁻⁴.
+
+**Limits / open points:** constant $\delta$ (the paper's $\delta$ falls from 0.155 to 0.12 nm
+between 1300 and 2000 K); the paper's effective $\sigma(T)$ is not adopted (it is consistent with
+its MD vapour pressure, not with the NASA thermo used here); Fe values used for all phases (no
+FeO data); magic-number oscillations and dimers/trimers not captured. CNT branch unchanged.
+
 ## 2026-11-23 — fix: evaporation kernel at the particle temperature (staged)
 
 **Area:** particles: evaporation (reversible condensation)

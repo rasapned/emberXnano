@@ -179,6 +179,9 @@ struct ParticleOptions
     std::vector<int> condPhase;
     std::vector<double> condLnPsat, condMolarVolume;
     double surfaceTensionA = 0.0, surfaceTensionB = 0.0;
+    //! [particles.tolmanLength] Tolman length [m] of sigma(d) in the Kelvin
+    //! factors (0 = flat-surface sigma).
+    double tolmanLength = 0.0;
 
     //! [particles.coagulationEnhancement] Multiplier of the coagulation
     //! kernel (e.g. van der Waals enhancement, 2-3 at nm sizes).

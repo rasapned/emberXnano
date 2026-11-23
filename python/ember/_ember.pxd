@@ -80,6 +80,7 @@ cdef extern from "readConfig.h":
         vector[int] condPhase
         vector[double] condLnPsat, condMolarVolume
         double surfaceTensionA, surfaceTensionB
+        double tolmanLength
         double coagulationEnhancement
         double nucEfficiency
         cbool nucKelvinLimit

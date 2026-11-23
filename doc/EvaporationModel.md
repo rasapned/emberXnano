@@ -38,6 +38,7 @@ $\sqrt{T/T_p}$ when $T_p \neq T$.
 | $a_i$ | **activity of phase $i$ at the surface = its lever-rule fraction** in the particle; e.g. at $x_O = 0.3$, $a_{Fe} = 0.7$, $a_{FeO} = 0.3$ |
 | $c_{sat,k} = p_{sat,k}/(R_uT_p)$ | saturation concentration over the bulk (flat) phase |
 | $\sigma = 2.4152 - 2.85\times10^{-4}\,T_p$ [J/m²] | surface tension (iron; same form as the OpenFOAM `surfCoeffs`) |
+| $\Phi_T = \tilde d_p(\tilde d_p+6\delta)/(\tilde d_p+4\delta)^2$ | optional Tolman correction multiplying the Kelvin exponent (`Particles.tolmanLength` $=\delta$, default 0 → $\Phi_T = 1$); see point 3 |
 | $v_{m,k} = W_k/(\rho_i N_A)$ | volume of molecule $k$ in phase $i$ (so Fe$_7$ has 7× the Fe volume) |
 | $\tilde d_p = \max(d_p, d_{min})$ | Kelvin diameter, floored at the disintegration diameter $d_{min}$ (0.5 nm) |
 
@@ -93,9 +94,17 @@ particles disintegrate instead of shrinking to zero.
 2. **Kinetic prefactor.** Resolved 2026-11-23: evaporation now uses the kernel at $T_p$
    (Hertz–Knudsen) instead of the gas $T$. Still open: should evaporation/condensation
    coefficients < 1 be used, and which values?
-3. **Kelvin equation at 0.5–2 nm.** Bulk $\sigma$ and bulk thermo are used, with no Tolman or
-   size-dependent correction. Which $\sigma(T)$ for Fe and FeO (liquid/solid)? The same $\sigma$
-   is currently used for all phases.
+3. **Kelvin equation at 0.5–2 nm.** Bulk thermo and a bulk liquid-Fe $\sigma(T)$ are used.
+   Since 2026-11-23 an optional Tolman correction is available (`Particles.tolmanLength` $\delta$):
+   $\sigma(d) = \sigma/(1+4\delta/d)$, entering the Kelvin exponent consistently through
+   $d(\sigma A)/dV$, i.e. $K \to K\,d(d+6\delta)/(d+4\delta)^2$ (not $K/(1+4\delta/d)$). Basis:
+   Khrabry et al., Aerosol Sci. Technol. 59 (2025) 743 (arXiv:2408.16693), MD free energies of
+   Fe$_2$–Fe$_{100}$: Tolman fit good except for dimers/trimers, $\delta > 0$,
+   $\delta \approx 0.12$–$0.155$ nm at 2000–1300 K ($\delta/r_W \approx 1$, $r_W$ = 0.147 nm). Their
+   effective $\sigma(T)$ belongs to their MD potential's vapour pressure, so only $\delta$ is taken
+   over. At 1700 K, $\delta$ = 0.14 nm reduces the exponent by 40 % at 0.5 nm and 24 % at 1 nm
+   (evaporation ×0.04 and ×0.4). Still open: $\sigma$ and $\delta$ for FeO (no data; the Fe values
+   are used for all phases), magic-number oscillations.
 4. **Cluster evaporation.** Fe$_2$…Fe$_7$ evaporate as whole molecules, each with its own
    $p_{sat}$ (thermodynamically consistent, but tiny). Physically evaporation is
    monomer-dominated. Is the cluster channel negligible, or should it be removed?
