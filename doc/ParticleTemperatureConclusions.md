@@ -230,3 +230,80 @@ with a regrowth column in `grid_table.json` (same folder).
   several times the small particle peak, mass ~1e-3 of its peak); gas Fe is not affected.
 - The gas F stays depleted only up to the extinction; beyond it gas Fe returns to the
   no-particle level, as in October.
+
+# Grid redo with the kernel fix and the Tolman correction (2026-11-23/24)
+
+The evaporation kernel at $T_p$ (`d155fcf`) and the Tolman length 0.14 nm (`0871995`) change the
+results too much to reuse the grid above: with them, (b) and (c′) keep particles to ~14 mm and
+regrow them towards the wall (5–9 % of the peak mass), (a) does not converge. 151 runs were made
+in a new folder (`python/ember/examples/run/jetGridT_2026-11/`, phases 1–10; the old grid is
+kept), all with the collision cap on and the Kelvin nucleation limit off.
+
+**Targets (`metrics.py` there):** particles gone (mass < 1 % of the peak) at 8–12 mm; $T_p$
+inside the measured band (lowest to highest of the five optical models, centreline) at every
+measured x ≥ 2 mm in the particle zone, 25 K tolerance; gas Fe mean ratio F < 0.8; regrowth
+< 0.1 % of the peak mass (largest mass downstream of the minimum after extinction; tightened on
+2026-11-24 from 1 %, and the earlier metric measured the mass at the extinction point instead);
+peak mean diameter ≥ 1 nm (added 2026-11-24). Phases 8–10 (48 runs, 2026-11-24) followed: an OH
+etching scan, stronger etching with compensation, and a search for regrowth < 0.1 %.
+
+**10 of 151 runs meet all five targets**, all on one ridge (changes from the OpenFOAM heats and
+rates; all with heats ×0.8–0.9, the H₂O→H₂ / H₂→H₂O pair heat-neutral, OH etching ×0.1):
+
+| | O₂ / H₂O rate | O₂→O heat | H→OH rate | Gone at | worst $T_p$ miss | Regrowth | $d_{p,max}$ |
+|---|---|---|---|---|---|---|---|
+| R1 | ×2 / ×1.5 | ×1.4 | ×0.88 | 8.4 mm | 7 K | 0.083 % | 1.15 nm |
+| R2 | ×1.5 / ×2 | ×1.5 | ×0.88 | 8.3 mm | 10 K | 0.026 % | 1.16 nm |
+| R3 | ×1.5 / ×1.5 | ×1.4 | ×0.86 | 8.6 mm | 22 K | 0.017 % | 1.16 nm |
+| R4 | ×2 / ×2 | ×1.4 | ×0.92 | 8.3 mm | 10 K | 0.083 % | 1.17 nm |
+| C (fails) | ×2 / ×2 | ×1.4 | ×0.9 | 8.7 mm | 16 K | 0.39 % | 1.19 nm |
+
+R1–R4 all have heats ×0.8. Across the 10: extinction
+8.1–8.6 mm, $T_p - T$ (median 2–8 mm) 722–747 K, F mean 0.63–0.64, $d_{p,max}$ 1.13–1.20 nm,
+regrowth 0.004–0.085 %. C and P1 (regrowth 0.39 / 0.16 %) passed the old 1 % limit only.
+
+1. **The measured band sets an early-heating constraint.** Its lower edge (Drude, Triaud Fe₂O₃)
+   rises from 1248 K at 2 mm to 1730 K at 4 mm and ~1850–1890 K at 9–13 mm; the upper edge
+   (Triaud Fe₃O₄) is 1518 K at 2 mm. The point the candidates nearly miss is 4 mm: reaching
+   1730 K there needs strong early heat, which also brings the evaporation forward. Extra O₂→O
+   heat (acting near 2 mm) plus a slightly slower H→OH reduction (more oxidised particles
+   evaporate later) separates the two.
+2. **The extinction window is 8–9 mm, not 8–12; with the 0.1 % limit it is 8.1–8.6 mm.** Runs
+   ending later regrow particles near the wall (peak at ~35 mm). Mechanism: ~0.1–1 % of N
+   survives the evaporation front at $d_{min}$, oxidises past O/Fe = 1 (to ~1.48), where the
+   lever-rule Fe activity is zero so it stops evaporating, and grows by condensation. The more
+   particles survive (slower evaporation), the larger the regrowth; it never reaches exactly zero.
+3. **The ridge is narrow** (sensitivity around C, `jetGridT_sensitivity_C.png`): heats ×0.75 /
+   ×0.85 → 12.1 mm with 25 % regrowth / 7.2 mm; H→OH ×0.85 / ×0.95 → 10.7 mm with 14 % / 7.6 mm;
+   O₂→O heat ×1.3 / ×1.5 → 9.7 mm with 2.8 % / 7.9 mm; O₂/H₂O ×1.5 / ×2.5 → 7.7 mm / 9.0 mm with
+   10 %. Tolman length 0.12 nm passes (8.1 mm, 0.046 %), 0.155 nm regrows (9.3 mm, 1.8 %): ~1 mm
+   per 0.02 nm. Collision cap off: 9.3 mm, 4.8 % regrowth. Pair not heat-neutral: $T_p$ 350 K
+   above the band, F 1.04. One step past R1 (H→OH ×0.86, or heats ×0.76–0.78) regrows 0.13–3.4 %.
+4. **Lower O₂/H₂O boosts regrow least.** With both at ×1.5 the survivors are fewer (N after
+   extinction ~1e14 /m³ against 1.5e15 for C): 0.017 % at 8.6 mm (R3), 0.04 % at 9.3 mm (heats
+   ×0.76, but $T_p$ 53 K low at 4 mm). Routes without the boosts fail (H→OH-only route misses the
+   4 mm point by 30–120 K or regrows).
+5. **Stronger OH etching does not help** (phases 8–9). Around C, OH ×0.05 → ×1 lowers the
+   regrowth 0.83 → 0.0007 % but moves extinction 9.0 → 6.5 mm, $d_{p,max}$ 1.22 → 0.84 nm and
+   cools the particles at 4 mm (miss 14 → 37 K). Compensating with heats ×0.7–0.75 or H→OH
+   ×0.8–0.85 (OH ×0.5 and ×1, 16 runs) brings extinction back to 8–11.7 mm but misses the 4 mm
+   point by 28–116 K and regrows 0.2–7.5 %; none passes.
+6. **Particle size:** passing runs peak at 1.13–1.20 nm; 31 of 151 runs stay below 1 nm (strong
+   OH etching, early extinction). Larger particles come only with later extinction, which regrows.
+7. **The reference (OpenFOAM heats and rates) fails:** particles stay at $d_{min}$, too hot at
+   2 mm (1812 K vs ≤ 1518 K), gone at 6.3 mm, F 1.04.
+8. **Not reproduced by any run:** gas Fe stays ~7–9× above the measurement at 5–15 mm and FeO
+   4–9× at 10–20 mm (F is fixed at ~0.63 by the OH etching; atomic Fe is only ~5 % below the
+   no-particle run at its peak, which moves ~2 mm upstream), and the measured $T_p$ continues to
+   45 mm while the candidates have no particles beyond 9 mm. Against the no-particle run the
+   particles remove the FeO/FeOH bump at 2–3 mm and take up almost all Fe₇.
+
+Figures (`python/ember/examples/run/jetGridT_2026-11/`): `jetGridT_best.png` and
+`jetGridT_best_species.png` (R1–R4, C, reference and the no-particle run against the
+measurements), `jetGridT_sensitivity_C.png`, `jetGridT_OHscan_C.png`, `jetGridT_OHcomp.png`;
+full table `metrics_all.txt` / `grid_table.json` / `dash_table.json`.
+
+**Caveats:** the 4 mm point passes within the 25 K tolerance in most candidates (7–23 K below the
+lower edge); the passing window rests on the zero Fe activity above O/Fe = 1 (point 2) and on the
+Tolman length of Khrabry et al. (2025) for Fe applied to oxidised particles; most runs stop at
+`tMin` = 20 ms once the moments criterion is met.
