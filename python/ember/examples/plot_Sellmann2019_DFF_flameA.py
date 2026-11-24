@@ -9,7 +9,7 @@ late particle number densities.
 
     python plot_Sellmann2019_DFF_flameA.py
 
-Writes run/Sellmann2019/DFF_flameA_fixedU.png and prints the metrics.
+Writes run/Sellmann2019/DFF_flameA_fixedU_stagPlane.png and prints the metrics.
 """
 import glob
 import h5py
@@ -18,7 +18,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-RUN = 'run/Sellmann2019/DFF_flameA_fixedU'
+RUN = 'run/Sellmann2019/DFF_flameA_fixedU_stagPlane'
 REF = 'Sellmann2019/'
 
 INK, INK2, GRID = '#1f1f1e', '#5f5e58', '#e1e0d9'
@@ -53,7 +53,7 @@ def residenceTime(x, u, xMax):
     return xs, np.r_[0.0, np.cumsum(0.5 * (1 / us[1:] + 1 / us[:-1]) * np.diff(xs))]
 
 
-xMax = 44e-3  # paper U_x = 0 at 44.6 mm, ember wall at 46 mm
+xMax = 44e-3  # paper U_x = 0 at 44.5 mm = ember stagnation plane
 xtE, tE = residenceTime(x, u, xMax)
 xtP, tP = residenceTime(xU, UU, xMax)
 dE = d['massMeanDiameter_late']
@@ -88,7 +88,7 @@ ax.legend(frameon=False, loc='lower center')
 ax = axd['b']
 ax.plot(1e3 * xU, UU, color=PAPER, marker='v', ms=4, lw=1, ls='none', mfc='none', label='paper (Fig. 4)')
 ax.plot(1e3 * xIn, uIn, color=PAPER, lw=2.5, ls=(0, (1, 1.5)), label='from input U, $\\rho$')
-ax.plot(1e3 * x, u, color=EMBER, lw=1.5, label='ember (wall at 46 mm)')
+ax.plot(1e3 * x, u, color=EMBER, lw=1.5, label='ember (stagnation plane)')
 ax.axhline(0, color=INK2, lw=0.8)
 ax.set_ylabel('axial velocity $U_x$ [m/s]')
 ax.legend(frameon=False)

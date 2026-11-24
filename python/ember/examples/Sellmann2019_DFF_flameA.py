@@ -9,8 +9,11 @@ conversion), coagulation within and between the modes (Fuchs kernel,
 fractal collision diameter, Df = 1.8), sintering of the mode-2 aggregates,
 size-dependent diffusion. No early (Fe cluster) particles, as in the paper.
 
-The DFF's detached stagnation point (buoyancy) is modelled as the wall of
-an impinging jet at L = 46 mm (paper, Sec. 4.2); the gas temperature is the
+The DFF's detached stagnation point (buoyancy) is modelled as the "wall" of
+an impinging jet at the zero crossing of the paper's centre-line u
+(L = 44.5 mm); with the prescribed strain U(L) > 0 there (the radial outflow
+of the 2D flow), so this is a free stagnation plane, not a no-slip wall.
+The profiles beyond L (reversed, rising flow) are dropped. The gas temperature is the
 paper's simulated centre-line profile, digitised from Figs. 4 and 9
 (Sellmann2019/T_of_x-DFF_flameA.csv). The flow is prescribed too: the radial
 strain U(x) follows from the paper's centre-line axial mass flux rho*u
@@ -19,10 +22,10 @@ has the paper's velocity and residence time. Cantera's ImpingingJet (gas
 only, same fixed T) gives the initial composition and the density.
 
 Differences to the paper: the monomer diameter follows from the Fe2O3
-mass and density (0.46 nm; paper 0.4 nm); the paper's u crosses zero at
-44.5 mm, so the last 1.5 mm to the wall are stagnant (U = V = 0);
-particles do not cross the wall (zero flux), so late mass piles up there;
-the run stops at tEnd.
+mass and density (0.46 nm; paper 0.4 nm); zero particle flux across the
+stagnation plane; the run stops at tEnd. (The earlier setup, wall at the
+end of the T profile, 46 mm, and u clipped to 0 beyond 44.5 mm, left a
+stagnant U = V = 0 slab where late mass piled up: run/.../DFF_flameA_fixedU.)
 
     python Sellmann2019_DFF_flameA.py
     python plot_Sellmann2019_DFF_flameA.py
@@ -33,7 +36,7 @@ import numpy as np
 import cantera as ct
 from scipy.ndimage import gaussian_filter1d
 
-output = 'run/Sellmann2019/DFF_flameA_fixedU'
+output = 'run/Sellmann2019/DFF_flameA_fixedU_stagPlane'
 mech = 'opt-compact-mech-OF2_OFkinetics_FeTransp.yaml'
 
 # Flame A (Table 1): 200 ppm FEC5O5, volume flow rates in sccm
@@ -47,10 +50,15 @@ react = f"H2:{X_H2:.8e}, AR:{X_AR:.8e}, FEC5O5:{X_FEC5O5:.8e}, O2:{X_O2:.8e}"
 pressure = 3000.0  # [Pa]
 
 # Simulated temperature profile of the paper: burner at x = 0, stagnation
-# point (ember wall) at x = L = 46 mm
+# point (ember wall) at x = L, the zero crossing of the paper's u
 xProfile, TProfile = np.genfromtxt('Sellmann2019/T_of_x-DFF_flameA.csv',
                                    delimiter=',', comments='#').T
-L = xProfile[-1]
+xU, uU = np.genfromtxt('Sellmann2019/Ux_DFF_flameA.csv', delimiter=',', comments='#').T
+j0 = np.argmax(uU <= 0)
+L = xU[j0 - 1] - uU[j0 - 1] * (xU[j0] - xU[j0 - 1]) / (uU[j0] - uU[j0 - 1])
+xU, uU = np.r_[xU[:j0], L], np.r_[uU[:j0], 0.0]
+TProfile = np.r_[TProfile[xProfile < L], np.interp(L, xProfile, TProfile)]
+xProfile = np.r_[xProfile[xProfile < L], L]
 Tburner = TProfile[0]
 Tplate = TProfile[-1]
 
@@ -75,8 +83,8 @@ print('Cantera: {} points, equivalent strain rate a = {:.3f} 1/s, inlet velocity
     len(jet.grid), aCantera, jet.velocity[0]))
 
 # Prescribed flow: axial mass flux m = rho*u of the paper (u from Fig. 4,
-# rho of the gas-only solution at the same T), m = 0 beyond the paper's
-# stagnation point; radial strain from continuity dm/dx = -beta*rho*U
+# rho of the gas-only solution at the same T), m = 0 at the stagnation
+# plane x = L; radial strain from continuity dm/dx = -beta*rho*U
 # (beta = 2, disc). The inlet mass flux (m at x = 0) replaces mdot.
 # m, not u, is interpolated between the markers (2 mm apart): u jumps with
 # the steep T rise near the burner, m does not. U is then smoothed
@@ -84,7 +92,6 @@ print('Cantera: {} points, equivalent strain rate a = {:.3f} 1/s, inlet velocity
 # stagnation point made the grid adaptation refine to the minimum spacing
 # in hot gas, which cut the diffusion time step ~4x (u at the markers
 # stays within 2 %). m follows from continuity, integrated from the wall.
-xU, uU = np.genfromtxt('Sellmann2019/Ux_DFF_flameA.csv', delimiter=',', comments='#').T
 xFlow = np.linspace(0, L, int(round(L / 1e-4)) + 1)
 rhoProfile = np.interp(xFlow, jet.grid, jet.density)
 mU = np.interp(xU, jet.grid, jet.density) * np.maximum(uU, 0)
