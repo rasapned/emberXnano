@@ -117,6 +117,120 @@ $$
   held constant over a global step. $j_{corr}$ is smoothed with one implicit Le = 1 diffusion
   step for stability.
 
+### 3.1 Derivation of the quasi-1D equations
+
+The equations above are the axisymmetric (`disc`, $\beta = 2$) or planar ($\beta = 1$) reacting,
+low-Mach Navier–Stokes equations evaluated on the stagnation axis. They are derived here for
+$\alpha = 0$; the `cylindrical` case adds the $r = x^\alpha$ weights of §2 to the axial terms.
+Cylindrical coordinates $(x, r)$, axial velocity $v$, radial velocity $v_r$.
+
+**Near-axis ansatz.** By symmetry $v_r = 0$ on the axis and every other field has zero radial
+slope there. Keeping the leading term of each Taylor expansion in $r$:
+
+$$
+v_r = r\,U(x,t),\qquad v,\ T,\ Y_k,\ \rho = f(x,t),\qquad
+p = p_0(t) + p_1(x,t) + \tfrac12 \Lambda(t)\, r^2,\qquad V \equiv \rho v
+$$
+
+$p_0$ is the thermodynamic pressure (equation of state), $p_1 \ll p_0$ the hydrodynamic axial
+part. The axial momentum equation only determines $p_1$; its $r$-derivative,
+$\partial^2 p/\partial x\,\partial r = 0$, shows that $\Lambda$ is uniform in $x$.
+
+**Identities.** Inserting the ansatz, with $\rho$, $U$, $Y_k$ independent of $r$:
+
+$$
+\frac1r\frac{\partial}{\partial r}(r\rho v_r) = \frac{\rho U}{r}\frac{\partial r^2}{\partial r} = 2\rho U,
+\qquad
+v_r\frac{\partial v_r}{\partial r} = r\,U^2,
+\qquad
+\frac{\partial p}{\partial r} = \Lambda r,
+\qquad
+\frac1r\frac{\partial}{\partial r}(r\rho v_r Y_k) = 2\rho U Y_k
+$$
+
+In planar geometry ($v_y = yU$, no $1/r$ factor) the 2 becomes 1, hence the general factor
+$\beta$. Physically, $\beta\rho U$ is the mass leaving a thin slice sideways per unit volume:
+rim flux $\rho\,(UR)\,2\pi R\,dx$ over the volume $\pi R^2 dx$.
+
+**Continuity.** $\partial_t\rho + \partial_x(\rho v) + \frac1r\partial_r(r\rho v_r) = 0$ becomes,
+by the first identity,
+
+$$
+\frac{\partial\rho}{\partial t} + \frac{\partial V}{\partial x} + \beta\rho U = 0 .
+$$
+
+The radial outflow is a sink of axial mass flux. With prescribed $U$ (§5.6) this is what turns
+$U^* = -(dm^*/dx)/(\beta\rho)$ back into $V = m^*$.
+
+**Tangential (radial) momentum.** Near the axis,
+
+$$
+\rho\left(\frac{\partial v_r}{\partial t} + v\frac{\partial v_r}{\partial x}
++ v_r\frac{\partial v_r}{\partial r}\right)
+= -\frac{\partial p}{\partial r} + \frac{\partial}{\partial x}\left(\mu\frac{\partial v_r}{\partial x}\right).
+$$
+
+The radial viscous terms vanish identically for $v_r = rU$: $\partial_r v_r = U$ and $\nabla\cdot\mathbf u$
+are independent of $r$, and $\partial_r v_r - v_r/r = 0$. With $v_r = rU$ and the second and third
+identities every term carries one factor $r$; dividing it out,
+
+$$
+\rho\frac{\partial U}{\partial t} + V\frac{\partial U}{\partial x}
+= \frac{\partial}{\partial x}\left(\mu\frac{\partial U}{\partial x}\right) - \rho U^2 - \Lambda .
+$$
+
+Cantera solves for $\Lambda$ as an eigenvalue. Ember fixes it from the unburned free stream,
+where there are no gradients and $U = a/\beta$:
+
+$$
+\rho_u\frac{d}{dt}\frac{a}{\beta} = -\rho_u\frac{a^2}{\beta^2} - \Lambda
+\quad\Longrightarrow\quad
+-\Lambda = \rho_u\left(\frac{a^2}{\beta^2} + \frac{1}{\beta}\frac{da}{dt}\right),
+$$
+
+which is the source term of the momentum equation above. Away from viscous layers the balance
+$\rho U^2 \approx -\Lambda$ gives $U \approx (a/\beta)\sqrt{\rho_u/\rho}$: hot gas is strained more
+than the inflow.
+
+**Species.** The conservative balance
+
+$$
+\frac{\partial(\rho Y_k)}{\partial t} + \frac{\partial(V Y_k)}{\partial x}
++ \frac1r\frac{\partial}{\partial r}(r\rho v_r Y_k)
+= -\frac{\partial j_k}{\partial x} + \dot\omega_k W_k
+$$
+
+has the radial term $\beta\rho U Y_k$ (fourth identity). Expanding with the product rule,
+
+$$
+Y_k\underbrace{\left[\frac{\partial\rho}{\partial t} + \frac{\partial V}{\partial x} + \beta\rho U\right]}_{=\,0\ \text{(continuity)}}
++ \rho\frac{\partial Y_k}{\partial t} + V\frac{\partial Y_k}{\partial x}
+= -\frac{\partial j_k}{\partial x} + \dot\omega_k W_k ,
+$$
+
+which leaves the non-conservative form of §3. The radial outflow removes mass at the local
+composition, so it does not change $Y_k$; only axial convection with $V$ remains. Radial
+diffusion vanishes because $\partial_r Y_k = 0$, so $j_k$ is the axial flux only.
+
+**Energy.** The same steps applied to the enthalpy $h = \sum_k Y_k h_k$ (mass-specific $h_k$) give
+$\rho\,\partial_t h + V\partial_x h = -\partial_x q$, with $q = -\lambda\partial_x T + \sum_k h_k j_k$
+and no pressure work (low Mach, $dp_0/dt = 0$). Writing
+$dh = c_p\,dT + \sum_k h_k\,dY_k$ and subtracting $\sum_k h_k\times$(species equation):
+
+$$
+\rho c_p\frac{\partial T}{\partial t} + V c_p\frac{\partial T}{\partial x}
+= \frac{\partial}{\partial x}\left(\lambda\frac{\partial T}{\partial x}\right)
+- \Big(\sum_k c_{p,k}^{(mass)}\, j_k\Big)\frac{\partial T}{\partial x}
+- \sum_k \dot\omega_k h_k^{(molar)},
+$$
+
+using $\partial_x h_k = c_{p,k}\partial_x T$; this is the energy equation of §3 with
+$c_{p,k}^{(mass)} = c_{p,k}/W_k$.
+
+**Particle moments** (§4) follow the species recipe: the transported quantities are per kg of
+gas, the radial outflow term cancels against continuity, and the flux is Fickian only
+($-\rho D_p\partial_x M$, cross terms zeroed).
+
 ## 4. Particle phase: moment equations
 
 ### 4.1 Transported moments and units
