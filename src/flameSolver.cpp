@@ -451,8 +451,10 @@ int FlameSolver::finishStep()
         rollVectorVector(currentSolution, ddtProd);
 
         grid.nAdapt = nVars;
-        if (options.quasi2d || options.impingingJet) {
-            // do not change grid extents in this case
+        if (options.quasi2d || options.impingingJet ||
+            options.fixedTemperature || options.fixedStrain) {
+            // do not change grid extents in this case (prescribed profiles
+            // are given on a fixed domain)
         } else if (strainfunc->a(tNow) == 0) {
             calculateQdot();
             grid.regridUnstrained(currentSolution, qDot);

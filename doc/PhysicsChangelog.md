@@ -5,6 +5,47 @@ One entry per implementation commit, newest first, written by the `physics-chang
 [`PhysicsAndNumerics.md`](PhysicsAndNumerics.md). Commits up to `5837ad2` (2026-10-13) are
 summarised in its §7.
 
+## 2026-12-08 — feat: prescribed T/U profiles for burner-stabilised flames (staged)
+
+**Area:** BC: burner (`InletFlux`) | I/O (config)
+
+**What changed (physics):** the prescribed temperature and radial strain of the impinging jet
+(§5.5–5.6 of `PhysicsAndNumerics.md`) are now available to a premixed burner-stabilised flame,
+to impose a 2D centre line (heat loss, buoyancy, flow divergence) on the 1D flame. Same
+operator treatment as for the jet; only the continuity BC differs.
+
+**Equations:** $T = T^*(x)$, $U = U^*(x)$ interpolated each step, $\partial_t T = \partial_t U
+\equiv 0$. Continuity integrated forward from the burner face with the inlet flux $V_0$
+fixed (from the initial $V$):
+
+$$
+V(x) = V_0 - \int_0^x \beta\,\rho\,U^*\,dx',\qquad \beta = 2\ (\text{disc}),\ 1\ (\text{planar})
+$$
+
+so a centre-line mass flux $m^*(x)$ is reproduced with $U^* = -(dm^*/dx)/(\beta\rho)$ and
+$m^*(0) = V_0$ (jet: $m^*(L) = 0$, integrated from the wall).
+
+**Discretisation / numerics:** no new terms. The grid extents are frozen whenever $T$ or $U$
+is prescribed (`regridUnstrained`/`regrid` skipped; interior adaptation still runs), since
+the profiles are given on a fixed domain and $a = 0$ would otherwise size the domain from the
+heat release.
+
+**Conservation & units:** unchanged; $x$ in m, $T$ in K, $U$ in 1/s.
+
+**Code:** `flameSolver.cpp::finishStep` (extent freeze); `_ember.pyx` maps either
+`ImpingingJet.temperatureProfile/strainProfile` or `PrescribedProfiles(temperature, strain)`
+to `fixedTemperature`/`fixedStrain`; validation in `input.py::Config.validate` (premixed,
+`unburnedLeft`, `continuityBC='fixedLeft'`, `fixedLeftLocation`, no twin/cylindrical/
+PositionControl; not both profile options; not with `massFlux`).
+
+**Verification:** `test_config.test_validate_prescribed_profiles`. Cases
+`Sellmann2019_UFF_flameA_fixedU.py` (and its `fixedT` variant) run; no quantitative check
+recorded here.
+
+**Limits / open points:** $V$ follows ember's own $\rho$, so with $T$ not prescribed (or a
+composition different from the 2D source) $\rho u \neq m^*$. The jet case freezes the extents
+independently of this change (as before).
+
 ## 2026-11-23 — feat: optional Tolman length in the Kelvin factors (staged)
 
 **Area:** particles: evaporation, nucleation (Kelvin limit)

@@ -297,6 +297,11 @@ only. Example/validation: `python/ember/examples/example_impingingJet.py`.
   flux m(x) = ρu (e.g. a 2D centre line): U = −(dm/dx)/(βρ); smooth U first
   (kinks make the grid refine to the minimum spacing). Example:
   `Sellmann2019_DFF_flameA.py`.
+- The same T/U prescription for a burner-stabilised flame (`General(continuityBC=
+  'fixedLeft', fixedLeftLocation=True)`): `PrescribedProfiles(temperature=(x, T),
+  strain=(x, U))` (not together with the `ImpingingJet` profile options). V(0) =
+  inlet mass flux from the initial V, V(x) from continuity forward; domain extents
+  fixed (no `regridUnstrained`). Use `'disc'` (β = 2) for an axisymmetric centre line.
 - Starting from given profiles (`haveProfiles=True`) the inlet stream
   composition `Yleft` is taken from `Y[:, 0]`; overwrite that point with the
   supplied mixture, since a converged burner/jet inlet node is depleted in

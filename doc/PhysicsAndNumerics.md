@@ -606,6 +606,16 @@ as long as its $\rho$ matches the one used to build $U^*$.
 Smooth $U^*$ first: kinks in it make the grid refine hard. `massFlux` cannot be combined with it.
 Example: `Sellmann2019_DFF_flameA.py`.
 
+### 5.7 Prescribed profiles on a burner (`PrescribedProfiles`, 2026-12-08)
+
+`PrescribedProfiles(temperature=(x, T), strain=(x, U))` applies §5.5/§5.6 to a premixed
+burner-stabilised flame (`continuityBC='fixedLeft'`, `fixedLeftLocation=True`, `InletFlux`
+left BC), or to an `ImpingingJet` in place of its own profile options. On the burner,
+continuity runs forward from the fixed inlet flux $V_0$ (from the initial $V$):
+$V(x) = V_0 - \int_0^x \beta\rho U^*\,dx'$, so $U^* = -(dm^*/dx)/(\beta\rho)$ with
+$m^*(0) = V_0$. Whenever $T$ or $U$ is prescribed the domain extents are fixed (no
+`regridUnstrained`); interior adaptation still runs. Example: `Sellmann2019_UFF_flameA_fixedU.py`.
+
 ## 6. Numerics
 
 ### 6.1 Spatial discretisation (`diffusionSystem.cpp`, `convectionSystem.cpp`, `grid.cpp`)
@@ -723,6 +733,7 @@ Checks start at `tMin`.
 | 2026-11-20 | BC/config | `ImpingingJet(strainProfile)`: prescribed $U(x)$, momentum equation not solved, $V$ from continuity; with $U^* = -(dm^*/dx)/(\beta\rho)$ it imposes an axial mass-flux profile $m^*$ |
 | 2026-11-23 | fix | evaporation kernel speed at $T_p$ instead of the gas $T$ (Hertz–Knudsen emission; was low by $\sqrt{T/T_p}$ with particle energy on) |
 | 2026-11-23 | particles | optional Tolman length in the Kelvin factors (evaporation, nucleation Kelvin limit): exponent × $d(d+6\delta)/(d+4\delta)^2$ |
+| 2026-12-08 | BC/config | `PrescribedProfiles`: prescribed $T(x)$, $U(x)$ on a burner-stabilised flame, $V$ from continuity forward of the fixed inlet flux; domain extents frozen whenever $T$ or $U$ is prescribed |
 
 ## 8. Known limitations / open points
 
@@ -757,8 +768,9 @@ Checks start at `tMin`.
 - CNT branch unit issues (§4.4b).
 - Convection is first-order upwind, so grid adaptation carries the accuracy; refinement closed
   the remaining 1 % gap to Cantera in the impinging-jet validation.
-- `strainProfile` (§5.6): $V$ follows ember's own $\rho$, so composition differences to the
-  source of $U^*$ enter directly; only wired for `ImpingingJet` (wall continuity).
+- `strainProfile` / `PrescribedProfiles.strain` (§5.6–5.7): $V$ follows ember's own $\rho$, so
+  composition differences to the source of $U^*$ enter directly; available for `ImpingingJet`
+  (wall continuity) and burner flames (`fixedLeft`), not for free/twin/cylindrical flames.
 - `ControlVolume` left BC still lacks the first-face cross-flux credit given to `InletFlux`.
 - `conductivityModel='sutherland'` reproduces OpenFOAM, not better physics: mass-fraction
   mixing under-weights H$_2$ ($\lambda$ 13–42 % below Wilke/Mathur in H$_2$-rich preheat zones).

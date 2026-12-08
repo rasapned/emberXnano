@@ -1153,6 +1153,35 @@ class ImpingingJet(Options):
     strainProfile = Option(None)
 
 
+class PrescribedProfiles(Options):
+    """
+    Prescribed temperature and/or radial strain profiles for a fixed-domain
+    premixed flame: a burner-stabilised flame (``General(continuityBC=
+    'fixedLeft', fixedLeftLocation=True)``, no strain) or an *ImpingingJet*
+    (instead of its own *temperatureProfile* / *strainProfile*). Used to
+    impose the centre line of a 2D simulation or experiment (heat losses,
+    buoyancy, flow divergence) on the 1D flame. The domain extents are then
+    kept fixed (interior grid adaptation still runs).
+
+    Burner: V(0) is the inlet mass flux (from the initial V profile) and V
+    follows from continuity, ``dV/dx = -beta*rho*U`` (beta = 2 for 'disc',
+    1 for 'planar'), so a centre-line mass flux m(x) = rho*u is reproduced
+    with ``U = -(dm/dx) / (beta*rho)`` and m(0) = the inlet mass flux.
+    """
+
+    #: Temperature profile ``(x [m], T [K])`` (two arrays). The energy
+    #: equation is not solved; T is interpolated from this profile onto the
+    #: grid (as Cantera's ``set_fixed_temp_profile`` with
+    #: ``energy_enabled = False``). Its first value should match ``Tu``.
+    temperature = Option(None)
+
+    #: Radial strain profile ``(x [m], U [1/s])`` (two arrays), U = v_r/r.
+    #: The momentum equation is not solved; U is interpolated onto the grid
+    #: and V follows from continuity. The strain rate (*StrainParameters*)
+    #: is then not used.
+    strain = Option(None)
+
+
 class Times(Options):
     """
     Paremeters controlling integrator timesteps and frequency of
@@ -1396,6 +1425,7 @@ class Config(object):
         self.strainParameters = get(StrainParameters)
         self.positionControl = opts.get('PositionControl')
         self.impingingJet = opts.get('ImpingingJet')
+        self.prescribedProfiles = opts.get('PrescribedProfiles')
         self.times = get(Times)
         self.cvodeTolerances = get(CvodeTolerances)
         self.qssTolerances = get(QssTolerances)
@@ -1468,6 +1498,31 @@ class Config(object):
                 error = True
                 print("Error: ImpingingJet.massFlux cannot be combined with"
                       " ImpingingJet.strainProfile.")
+
+        # Prescribed profiles: impinging jet or burner-stabilised flame
+        if self.prescribedProfiles is not None:
+            PP = self.prescribedProfiles
+            if self.impingingJet is not None:
+                if (self.impingingJet.temperatureProfile.value is not None or
+                    self.impingingJet.strainProfile.value is not None):
+                    error = True
+                    print("Error: PrescribedProfiles cannot be combined with"
+                          " ImpingingJet.temperatureProfile/strainProfile.")
+                if (self.impingingJet.massFlux.value is not None and
+                    PP.strain.value is not None):
+                    error = True
+                    print("Error: ImpingingJet.massFlux cannot be combined with"
+                          " PrescribedProfiles.strain.")
+            elif (self.initialCondition.flameType != 'premixed' or
+                  not self.general.unburnedLeft or self.general.twinFlame or
+                  cylindricalFlame or self.positionControl is not None or
+                  self.general.continuityBC != 'fixedLeft' or
+                  not self.general.fixedLeftLocation):
+                error = True
+                print("Error: PrescribedProfiles requires an ImpingingJet or a"
+                      " premixed burner-stabilised flame ('unburnedLeft',"
+                      " continuityBC 'fixedLeft', 'fixedLeftLocation', 'planar'"
+                      " or 'disc' geometry, no 'twinFlame' or PositionControl).")
 
         if (self.terminationCondition.measurement == 'moments' and
             all(p.nMoments.value == 0 for p in self.particleSets)):

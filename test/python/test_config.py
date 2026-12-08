@@ -54,3 +54,18 @@ class TestConfig(unittest.TestCase):
     def test_validate_bad_restart(self):
         c = Config(InitialCondition(restartFile='nosuchfile.h5'))
         self.assertFalse(c.validate())
+
+    def test_validate_prescribed_profiles(self):
+        profile = PrescribedProfiles(temperature=([0, 0.01], [300, 1500]),
+                                     strain=([0, 0.01], [0, 100]))
+        # burner-stabilised flame
+        c = Config(General(continuityBC='fixedLeft', fixedLeftLocation=True),
+                   profile)
+        self.assertTrue(c.validate())
+        # not a burner (domain boundary free to move)
+        c = Config(profile)
+        self.assertFalse(c.validate())
+        # given twice
+        c = Config(ImpingingJet(temperatureProfile=([0, 0.01], [300, 1500])),
+                   profile)
+        self.assertFalse(c.validate())

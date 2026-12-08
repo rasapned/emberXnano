@@ -682,23 +682,29 @@ cdef class ConfigOptions:
             opts.massFluxTarget = IJ.massFlux or 0.0
             opts.massFluxProportionalGain = IJ.proportionalGain
             opts.massFluxIntegralGain = IJ.integralGain
-            opts.fixedTemperature = IJ.temperatureProfile is not None
-            if opts.fixedTemperature:
-                data = np.ascontiguousarray(IJ.temperatureProfile[0], dtype=float)
-                opts.Tfixed_x = map_vector(&data[0], len(data), 1)
-                data = np.ascontiguousarray(IJ.temperatureProfile[1], dtype=float)
-                opts.Tfixed_T = map_vector(&data[0], len(data), 1)
-            opts.fixedStrain = IJ.strainProfile is not None
-            if opts.fixedStrain:
-                data = np.ascontiguousarray(IJ.strainProfile[0], dtype=float)
-                opts.Ufixed_x = map_vector(&data[0], len(data), 1)
-                data = np.ascontiguousarray(IJ.strainProfile[1], dtype=float)
-                opts.Ufixed_U = map_vector(&data[0], len(data), 1)
+            Tprofile = IJ.temperatureProfile
+            Uprofile = IJ.strainProfile
         else:
             opts.impingingJet = False
             opts.massFluxControl = False
-            opts.fixedTemperature = False
-            opts.fixedStrain = False
+            Tprofile = Uprofile = None
+
+        # Prescribed T / U profiles (ImpingingJet or PrescribedProfiles)
+        if self.prescribedProfiles is not None:
+            Tprofile = self.prescribedProfiles.temperature
+            Uprofile = self.prescribedProfiles.strain
+        opts.fixedTemperature = Tprofile is not None
+        if opts.fixedTemperature:
+            data = np.ascontiguousarray(Tprofile[0], dtype=float)
+            opts.Tfixed_x = map_vector(&data[0], len(data), 1)
+            data = np.ascontiguousarray(Tprofile[1], dtype=float)
+            opts.Tfixed_T = map_vector(&data[0], len(data), 1)
+        opts.fixedStrain = Uprofile is not None
+        if opts.fixedStrain:
+            data = np.ascontiguousarray(Uprofile[0], dtype=float)
+            opts.Ufixed_x = map_vector(&data[0], len(data), 1)
+            data = np.ascontiguousarray(Uprofile[1], dtype=float)
+            opts.Ufixed_U = map_vector(&data[0], len(data), 1)
 
         # Grid
         opts.centerGridMin = self.grid.centerGridMin
