@@ -1,0 +1,9 @@
+#Sellmann et al. (2019), flame A, UFF: PMS mass-averaged particle diameter, second (iron oxide) zone,
+#Fig. 6 (circle centres by template matching, error-bar ends; +-0.03 nm). The first-zone points (7-10 mm) are not included.
+#"x [m]","d_av [nm]","low","high"
+0.14010,7.92,7.53,8.34
+0.15020,7.53,7.00,8.24
+0.16000,8.50,7.79,9.21
+0.17010,8.61,8.05,9.16
+0.18020,8.95,8.21,9.71
+0.19000,9.50,8.68,10.34

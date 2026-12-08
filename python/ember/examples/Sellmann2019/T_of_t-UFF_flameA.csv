@@ -1,0 +1,18 @@
+#Sellmann et al., Proc. Combust. Inst. 37 (2019) 1241, flame A, up-firing (UFF, Duisburg), unperturbed simulation:
+#centre-line gas temperature vs residence time, Fig. 5 dotted line, 34-62 ms (centres of its short dashes,
+#separated from the UFFT dash-dot line by dash length; +-5 K). Same time axis as DFB_of_t-UFF_flameA.csv.
+#"t [s]","T [K]"
+0.03420,1400.1
+0.03628,1373.3
+0.03837,1347.7
+0.04050,1324.5
+0.04264,1300.7
+0.04474,1277.5
+0.04698,1257.2
+0.04911,1236.0
+0.05130,1216.5
+0.05350,1196.9
+0.05567,1178.7
+0.05789,1160.5
+0.06008,1143.5
+0.06216,1123.7

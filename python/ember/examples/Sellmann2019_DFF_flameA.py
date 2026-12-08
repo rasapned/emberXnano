@@ -28,7 +28,7 @@ end of the T profile, 46 mm, and u clipped to 0 beyond 44.5 mm, left a
 stagnant U = V = 0 slab where late mass piled up: run/.../DFF_flameA_fixedU.)
 
     python Sellmann2019_DFF_flameA.py
-    python plot_Sellmann2019_DFF_flameA.py
+    cd run/Sellmann2019; python plot_Sellmann2019_DFF_flameA.py
 """
 from ember import *
 import os
@@ -157,7 +157,7 @@ conf = Config(
 
 
 def writeInputProfiles():
-    """Profiles fed to ember, for plot_Sellmann2019_DFF_flameA.py"""
+    """Profiles fed to ember, for run/Sellmann2019/plot_Sellmann2019_DFF_flameA.py"""
     os.makedirs(output, exist_ok=True)
     np.savetxt(output + '/inputProfiles.csv',
                np.c_[xFlow, np.interp(xFlow, xProfile, TProfile), UProfile, mProfile, mProfile / rhoProfile],

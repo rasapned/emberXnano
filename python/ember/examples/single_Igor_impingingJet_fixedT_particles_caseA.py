@@ -29,7 +29,7 @@ import single_Igor_impingingJet_fixedT_particlesEnergy as case
 from ember import Particles, NucleationChannel
 
 conf = case.conf
-conf.paths.outputDir.value = 'run/single_Igor/caseA_' + mode
+conf.paths.outputDir.value = 'run/single_Igor/particles/caseA_' + mode
 conf.general.nThreads.value = 5
 conf.terminationCondition.momentsFloor.value = 1e-3
 

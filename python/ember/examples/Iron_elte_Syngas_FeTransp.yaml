@@ -1,0 +1,1110 @@
+# ELTE (Iron_elte_Syngas-newTransp.yaml) with the compact yaml's Fe-species transport (FeTransp); kinetics and thermo unchanged; doc/MechanismInventory.md
+generator: YamlWriter
+cantera-version: 3.1.0
+git-commit: 3bdcffc
+date: Thu Dec  3 18:26:41 2026
+units: {activation-energy: J/kmol}
+phases:
+  - name: gas
+    thermo: ideal-gas
+    elements: [Fe, O, H, C, He, Ar, N]
+    species: [FE, FEO, FEOH, FEO2H2, FEO2, FEH, FEOOH, FECO, FEC2O2, FEC3O3, FEC4O4,
+    FEC5O5, FE2, FE3, FE4, FE5, FE6, FE7, FE8, FE2CO, FE3CO, FE4CO, FE5CO,
+    FE6CO, FE7CO, FE2C2O2, FE3C2O2, FE2C3O3, FE2OOOH, FE2OO2H2, FE2O3(s), H,
+    H2, O, O2, OH, H2O, HO2, H2O2, CO, CO2, HE, HCO, OHEX, AR, N2]
+    kinetics: bulk
+    transport: mixture-averaged
+    state:
+      T: 1.0e-03
+      density: 1.0e-03
+      Y: {FE: 1.0}
+species:
+  - name: FE
+    composition: {Fe: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 6000.0]
+      data:
+        - [1.71869132079, 0.0104836001617, -2.70102630375e-05, 2.72254274501e-08,
+        -9.71250039832e-12, 4.91834819753e+04, 9.7702506462]
+        - [3.56410841743, -1.59785882125e-03, 8.94707627953e-07, -1.66401550685e-10,
+        1.03998233048e-14, 4.89805146875e+04, 1.8514192167]
+    transport:
+      model: gas
+      geometry: atom
+      diameter: 2.66
+      well-depth: 3000.0
+  - name: FEO
+    composition: {Fe: 1.0, O: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [300.0, 1000.0, 5000.0]
+      data:
+        - [2.8245256, 4.3049207e-03, -4.1084781e-06, 1.3201189e-09, 7.1316217e-14,
+        2.9194035e+04, 11.891176]
+        - [4.2049817, 2.6838452e-04, -8.9426736e-08, 3.1855911e-11, -3.3922543e-15,
+        2.882917e+04, 4.83043159]
+    transport:
+      model: gas
+      geometry: linear
+      diameter: 3.15
+      well-depth: 3000.0
+    note: GUR
+  - name: FEOH
+    composition: {Fe: 1.0, H: 1.0, O: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [300.0, 1000.0, 3000.0]
+      data:
+        - [4.8837095, 7.7819828e-03, -1.380387e-05, 1.0566191e-08, -2.6865749e-12,
+        1.1008916e+04, 0.56420678]
+        - [5.4559424, 1.4001569e-03, -6.2651186e-08, -5.9701066e-11, 7.6909112e-15,
+        1.116481e+04, -1.0090241]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 3.51
+      well-depth: 400.0
+    note: GUR
+  - name: FEO2H2
+    composition: {Fe: 1.0, H: 2.0, O: 2.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 6000.0]
+      data:
+        - [-1.67667734, 0.0616931464, -1.20738995e-04, 1.09814026e-07,
+        -3.72856831e-11, -4.11289708e+04, 29.677171]
+        - [8.96262012, 4.20137342e-03, -1.61017443e-06, 2.68347076e-10,
+        -1.63497305e-14, -4.27994358e+04, -18.6912367]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 4.4
+      well-depth: 600.0
+    note: GUR
+  - name: FEO2
+    composition: {Fe: 1.0, O: 2.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [300.0, 1000.0, 3000.0]
+      data:
+        - [1.7055744, 0.017983018, -2.7931294e-05, 2.1608663e-08, -6.6648996e-12,
+        8472.394, 18.025223]
+        - [6.552135, -1.100258e-04, 3.9533719e-07, -1.5170912e-10, 1.5325133e-14,
+        7334.1932, -5.9405016]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 3.9
+      well-depth: 400.0
+    note: GUR
+  - name: FEH
+    composition: {Fe: 1.0, H: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [300.0, 1000.0, 2000.0]
+      data:
+        - [3.7010815, -2.0632756e-03, 6.2192408e-06, -5.2294217e-09, 1.4736313e-12,
+        6.0342542e+04, 6.3725204]
+        - [3.6897056, 5.7031008e-05, 5.6318041e-07, -2.3271729e-10, 2.4056461e-14,
+        6.0219856e+04, 5.8556514]
+    transport:
+      model: gas
+      geometry: linear
+      diameter: 4.3
+      well-depth: 3000.0
+    note: GMELIN
+  - name: FEOOH
+    composition: {Fe: 1.0, H: 1.0, O: 2.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [300.0, 1000.0, 3000.0]
+      data:
+        - [2.4829239, 0.020384658, -2.8777164e-05, 2.016144e-08, -5.5517523e-12,
+        -1.1534008e+04, 14.453944]
+        - [7.0707885, 2.2434515e-03, -7.1230488e-07, 1.0388333e-10, -5.7128122e-15,
+        -1.2501042e+04, -7.8297824]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 4.4
+      well-depth: 500.0
+    note: GUR/KE
+  - name: FECO
+    composition: {C: 1.0, Fe: 1.0, O: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [3.38387614441, 0.0145259402142, -2.83697849749e-05, 2.72494633597e-08,
+        -9.83498588675e-12, 3.11455345027e+04, 8.26109291086]
+        - [5.76510369199, 1.83419676645e-03, -7.92704391761e-07, 1.60354543901e-10,
+        -1.24417538969e-14, 3.0725586862e+04, -2.71057418981]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 5.4
+      well-depth: 1.8468e+04
+  - name: FEC2O2
+    composition: {C: 2.0, Fe: 1.0, O: 2.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [8.18344887648, 4.14996646352e-03, 1.06326671403e-05, -1.96777064774e-08,
+        9.0606578136e-12, -87.0597072627, -9.72886031008]
+        - [9.64566999947, 4.27045732392e-03, -1.93710957449e-06, 4.0170264856e-10,
+        -3.16865810371e-14, -620.984091445, -18.0851787712]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 6.0
+      well-depth: 1.4946e+04
+  - name: FEC3O3
+    composition: {C: 3.0, Fe: 1.0, O: 3.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [9.83673031125, 0.0141698074617, -3.61709983393e-06, -9.01495072433e-09,
+        5.88597977404e-12, -2.96629744599e+04, -14.6411036175]
+        - [13.4378150353, 5.91199471927e-03, -2.57183757681e-06, 5.23298909624e-10,
+        -4.08040987009e-14, -3.06827791991e+04, -33.479054593]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 6.0
+      well-depth: 1.404e+04
+  - name: FEC4O4
+    composition: {C: 4.0, Fe: 1.0, O: 4.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [4.1559613743, 0.0804998656717, -1.61675151519e-04, 1.55670181835e-07,
+        -5.60260586498e-11, -5.85611640251e+04, 10.1988381199]
+        - [17.4224462309, 8.04698798043e-03, -3.50215920058e-06, 7.13185233189e-10,
+        -5.56615321636e-14, -6.07803710821e+04, -50.4166782286]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 6.0
+      well-depth: 2.0884e+04
+  - name: FEC5O5
+    composition: {C: 5.0, Fe: 1.0, O: 5.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [1.72176019108, 0.111954607043, -2.19700222711e-04, 2.07721206404e-07,
+        -7.38440900583e-11, -9.14642276235e+04, 18.37890374]
+        - [20.8767896883, 0.0108300842093, -4.75069576545e-06, 9.73412051389e-10,
+        -7.63293139468e-14, -9.47734415794e+04, -69.815601762]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 6.0
+      well-depth: 530.0
+  - name: FE2
+    composition: {Fe: 2.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [2.91415996385, 8.18906549095e-03, -1.71948160058e-05, 1.62977569453e-08,
+        -5.73756736052e-12, 8.51164332051e+04, 12.3331059825]
+        - [4.36165152672, 1.74629163634e-04, -8.4874180963e-08, 1.87491544376e-11,
+        -1.556630016e-15, 8.48953956659e+04, 5.78598716034]
+    transport:
+      model: gas
+      geometry: linear
+      diameter: 3.35
+      well-depth: 3000.0
+  - name: FE3
+    composition: {Fe: 3.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [6.6360739377, -7.63328388278e-04, 5.67948449521e-06, -8.0893965415e-09,
+        3.50677197457e-12, 1.12084550848e+05, 3.52933280927]
+        - [6.86634153709, 1.85941239533e-04, -1.09555934781e-07, 2.97299617642e-11,
+        -2.85132855655e-15, 1.11981471613e+05, 2.05498149588]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 3.83
+      well-depth: 3000.0
+  - name: FE4
+    composition: {Fe: 4.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [8.59391821848, 5.8911778046e-03, -1.00948595056e-05, 7.98913060823e-09,
+        -2.41559900979e-12, 1.35907826115e+05, -2.93487806072]
+        - [9.82368108274, 2.4860296373e-04, -1.41623320468e-07, 3.65287575936e-11,
+        -3.42136765245e-15, 1.35687320211e+05, -8.71599935688]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 4.22
+      well-depth: 3000.0
+  - name: FE5
+    composition: {Fe: 5.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [9.03695113382, 0.022575802509, -5.0519538207e-05, 4.99742445696e-08,
+        -1.81195936608e-11, 1.57371909079e+05, -5.25294037297]
+        - [12.7745878851, 2.90635405256e-04, -1.48363670263e-07, 3.38823441424e-11,
+        -2.87561958811e-15, 1.56848211315e+05, -21.8544326387]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 4.54
+      well-depth: 3000.0
+  - name: FE6
+    composition: {Fe: 6.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [8.75454643315, 0.0408050626339, -9.08321465839e-05, 8.95756889054e-08,
+        -3.2406412258e-11, 1.73088932835e+05, -3.53275254414]
+        - [15.5564272867, 5.6568963544e-04, -2.84027655745e-07, 6.40313876715e-11,
+        -5.38152362308e-15, 1.72121740404e+05, -33.8162058939]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 4.83
+      well-depth: 3000.0
+  - name: FE7
+    composition: {Fe: 7.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [12.4185103886, 0.0376326247112, -8.44193251226e-05, 8.36074121543e-08,
+        -3.03231593297e-11, 1.91234193027e+05, -16.6540080325]
+        - [18.6634598103, 4.16781259316e-04, -2.06399209902e-07, 4.60605970368e-11,
+        -3.83965482395e-15, 1.90352663981e+05, -44.4092559377]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 5.08
+      well-depth: 3000.0
+  - name: FE8
+    composition: {Fe: 8.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [13.6891505778, 0.0476792030421, -1.07255263812e-04, 1.06426003989e-07,
+        -3.86439649728e-11, 2.06924071232e+05, -21.1275999362]
+        - [21.5589210677, 5.54713419231e-04, -2.74620785038e-07, 6.12138751545e-11,
+        -5.09875259293e-15, 2.05819755496e+05, -56.06066699]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 5.32
+      well-depth: 3000.0
+  - name: FE2CO
+    composition: {C: 1.0, Fe: 2.0, O: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [5.16857843509, 0.0187964519497, -3.82706729488e-05, 3.72844489359e-08,
+        -1.35333554862e-11, 5.62327377021e+04, 7.49909442589]
+        - [8.22715155309, 1.88202083713e-03, -8.16483105614e-07, 1.65641486054e-10,
+        -1.2879884996e-14, 5.57222569348e+04, -6.44862706889]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 8.6
+      well-depth: 3000.0
+  - name: FE3CO
+    composition: {C: 1.0, Fe: 3.0, O: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [7.39214345804, 0.0232837377945, -4.79386578294e-05, 4.65731847412e-08,
+        -1.68305369888e-11, 8.43238155027e+04, 0.242329539619]
+        - [11.2845544916, 1.85939915827e-03, -8.18709989632e-07, 1.67763263385e-10,
+        -1.3135748107e-14, 8.36747996286e+04, -17.5170050934]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 10.0
+      well-depth: 3000.0
+  - name: FE4CO
+    composition: {C: 1.0, Fe: 4.0, O: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [8.84127342941, 0.031846227031, -6.68732442851e-05, 6.52513833882e-08,
+        -2.36117345716e-11, 1.05781432024e+05, -5.04122129579]
+        - [14.1681501618, 2.01273518165e-03, -8.98425816989e-07, 1.86150519181e-10,
+        -1.47050537215e-14, 1.04926597374e+05, -29.2027459724]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 12.0
+      well-depth: 3000.0
+  - name: FE5CO
+    composition: {C: 1.0, Fe: 5.0, O: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [10.9378517156, 0.0365032091406, -7.5761976188e-05, 7.30506897627e-08,
+        -2.62263525308e-11, 1.27396954604e+05, -14.1187003562]
+        - [17.2635071918, 1.97243260031e-03, -9.10303473279e-07, 1.93341629508e-10,
+        -1.55560481922e-14, 1.26358307563e+05, -42.9767565914]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 14.0
+      well-depth: 3000.0
+  - name: FE6CO
+    composition: {C: 1.0, Fe: 6.0, O: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [12.2128393045, 0.047328196066, -1.02481659821e-04, 1.0105713246e-07,
+        -3.67145353845e-11, 1.47368494403e+05, -16.4032605282]
+        - [20.0195218402, 2.16369322905e-03, -9.65511777115e-07, 2.00075592254e-10,
+        -1.58062595387e-14, 1.46179865663e+05, -51.4791475358]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 16.0
+      well-depth: 3000.0
+  - name: FE7CO
+    composition: {C: 1.0, Fe: 7.0, O: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [14.5571836629, 0.0507129992493, -1.08628564547e-04, 1.06297918818e-07,
+        -3.84628866201e-11, 1.69183626844e+05, -27.821813281]
+        - [23.1530478024, 2.10834904819e-03, -9.75456722898e-07, 2.07404442262e-10,
+        -1.66940063038e-14, 1.67839108601e+05, -66.6698862399]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 18.0
+      well-depth: 3000.0
+  - name: FE2C2O2
+    composition: {C: 2.0, Fe: 2.0, O: 2.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [5.01882666751, 0.0429335897474, -8.57745153319e-05, 8.20718968936e-08,
+        -2.94047899251e-11, 2.93153859117e+04, 8.73019458942]
+        - [12.2692514101, 3.99367537393e-03, -1.74675316808e-06, 3.56719002784e-10,
+        -2.78845672257e-14, 2.80790777024e+04, -24.5337656188]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 8.6
+      well-depth: 3000.0
+  - name: FE3C2O2
+    composition: {C: 2.0, Fe: 3.0, O: 2.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [8.81614116606, 0.0413323219864, -8.59346991686e-05, 8.44921930092e-08,
+        -3.08114320333e-11, 6.17611448637e+04, -3.36133788875]
+        - [15.4484241318, 3.78609069836e-03, -1.64968516367e-06, 3.35891517676e-10,
+        -2.61962244329e-14, 6.06890010848e+04, -33.4160097266]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 10.0
+      well-depth: 3000.0
+  - name: FE2C3O3
+    composition: {C: 3.0, Fe: 2.0, O: 3.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 4000.0]
+      data:
+        - [7.39135777029, 0.0539286796319, -1.0688001212e-04, 1.01899880488e-07,
+        -3.64123695381e-11, 6837.74292765, 0.0681111243075]
+        - [16.6245662494, 5.01731589213e-03, -2.10147799287e-06, 4.19421150796e-10,
+        -3.22890676195e-14, 5228.13701617, -42.4587371519]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 9.6
+      well-depth: 3000.0
+  - name: FE2OOOH
+    composition: {Fe: 2.0, H: 1.0, O: 3.0}
+    thermo:
+      model: constant-cp
+      T0: 298.15
+      h0: 2.6698104e+08
+      s0: 3.9061824e+05
+      cp0: 1.010436e+05
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 4.4
+      well-depth: 600.0
+    note: GUR
+  - name: FE2OO2H2
+    composition: {Fe: 2.0, H: 2.0, O: 3.0}
+    thermo:
+      model: constant-cp
+      T0: 298.15
+      h0: 2.6698104e+08
+      s0: 3.9061824e+05
+      cp0: 1.010436e+05
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 4.4
+      well-depth: 600.0
+    note: GUR
+  - name: FE2O3(s)
+    composition: {Fe: 2.0, O: 3.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [300.0, 1000.0, 2500.0]
+      data:
+        - [-7.7037843, 0.13647471, -3.2905655e-04, 3.8150478e-07, -1.6310285e-10,
+        -1.0080076e+05, 25.292085]
+        - [40.49753, -0.046131596, 3.1826406e-05, -8.9226331e-09, 8.4655417e-13,
+        -1.1317627e+05, -216.35088]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 6.0
+      well-depth: 530.0
+  - name: H
+    composition: {H: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 6000.0]
+      data:
+        - [2.5, 0.0, 0.0, 0.0, 0.0, 2.547366e+04, -0.44668285]
+        - [2.5, 0.0, 0.0, 0.0, 0.0, 2.547366e+04, -0.44668285]
+    transport:
+      model: gas
+      geometry: atom
+      diameter: 2.05
+      well-depth: 145.0
+  - name: H2
+    composition: {H: 2.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 6000.0]
+      data:
+        - [2.34433112, 7.98052075e-03, -1.9478151e-05, 2.01572094e-08,
+        -7.37611761e-12, -917.935173, 0.683010238]
+        - [2.93286575, 8.26608026e-04, -1.46402364e-07, 1.54100414e-11,
+        -6.888048e-16, -813.065581, -1.02432865]
+    transport:
+      model: gas
+      geometry: linear
+      diameter: 2.92
+      well-depth: 38.0
+      polarizability: 0.79
+      rotational-relaxation: 280.0
+  - name: O
+    composition: {O: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 6000.0]
+      data:
+        - [3.1682671, -3.27931884e-03, 6.64306396e-06, -6.12806624e-09,
+        2.11265971e-12, 2.91222592e+04, 2.05193346]
+        - [2.54363697, -2.73162486e-05, -4.1902952e-09, 4.95481845e-12,
+        -4.79553694e-16, 2.9226012e+04, 4.92229457]
+    transport:
+      model: gas
+      geometry: atom
+      diameter: 2.75
+      well-depth: 80.0
+  - name: O2
+    composition: {O: 2.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 6000.0]
+      data:
+        - [3.78245636, -2.99673416e-03, 9.84730201e-06, -9.68129509e-09,
+        3.24372837e-12, -1063.94356, 3.65767573]
+        - [3.66096065, 6.56365811e-04, -1.41149627e-07, 2.05797935e-11,
+        -1.29913436e-15, -1215.97718, 3.41536279]
+    transport:
+      model: gas
+      geometry: linear
+      diameter: 3.458
+      well-depth: 107.4
+      polarizability: 1.6
+      rotational-relaxation: 3.8
+  - name: OH
+    composition: {H: 1.0, O: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 6000.0]
+      data:
+        - [3.99198424, -2.40106655e-03, 4.61664033e-06, -3.87916306e-09,
+        1.36319502e-12, 3368.89836, -0.103998477]
+        - [2.83853033, 1.10741289e-03, -2.94000209e-07, 4.20698729e-11,
+        -2.4228989e-15, 3697.80808, 5.84494652]
+    transport:
+      model: gas
+      geometry: linear
+      diameter: 2.75
+      well-depth: 80.0
+  - name: H2O
+    composition: {H: 2.0, O: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 6000.0]
+      data:
+        - [4.1986352, -2.0364017e-03, 6.5203416e-06, -5.4879269e-09, 1.771968e-12,
+        -3.0293726e+04, -0.84900901]
+        - [2.6770389, 2.9731816e-03, -7.7376889e-07, 9.4433514e-11, -4.2689991e-15,
+        -2.9885894e+04, 6.88255]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 2.605
+      well-depth: 572.4
+      dipole: 1.844
+      rotational-relaxation: 4.0
+  - name: HO2
+    composition: {H: 1.0, O: 2.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 5000.0]
+      data:
+        - [4.30179807, -4.74912097e-03, 2.11582905e-05, -2.42763914e-08,
+        9.29225225e-12, 264.018485, 3.7166622]
+        - [4.17228741, 1.88117627e-03, -3.46277286e-07, 1.94657549e-11,
+        1.76256905e-16, 31.0206839, 2.95767672]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 3.458
+      well-depth: 107.4
+      rotational-relaxation: 1.0
+  - name: H2O2
+    composition: {H: 2.0, O: 2.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 6000.0]
+      data:
+        - [4.31515149, -8.47390622e-04, 1.76404323e-05, -2.26762944e-08,
+        9.08950158e-12, -1.77067437e+04, 3.27373319]
+        - [4.57977305, 4.05326003e-03, -1.2984473e-06, 1.982114e-10,
+        -1.13968792e-14, -1.80071775e+04, 0.664970694]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 3.458
+      well-depth: 107.4
+      rotational-relaxation: 3.8
+  - name: CO
+    composition: {C: 1.0, O: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 6000.0]
+      data:
+        - [3.5795335, -6.1035369e-04, 1.0168143e-06, 9.0700586e-10, -9.0442449e-13,
+        -1.4344086e+04, 3.5084093]
+        - [3.0484859, 1.3517281e-03, -4.8579405e-07, 7.8853644e-11, -4.6980746e-15,
+        -1.4266117e+04, 6.0170977]
+    transport:
+      model: gas
+      geometry: linear
+      diameter: 3.65
+      well-depth: 98.1
+      polarizability: 1.95
+      rotational-relaxation: 1.8
+  - name: CO2
+    composition: {C: 1.0, O: 2.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 6000.0]
+      data:
+        - [2.356813, 8.9841299e-03, -7.1220632e-06, 2.4573008e-09, -1.4288548e-13,
+        -4.8371971e+04, 9.9009035]
+        - [4.6365111, 2.7414569e-03, -9.9589759e-07, 1.6038666e-10, -9.1619857e-15,
+        -4.9024904e+04, -1.9348955]
+    transport:
+      model: gas
+      geometry: linear
+      diameter: 3.763
+      well-depth: 244.0
+      polarizability: 2.65
+      rotational-relaxation: 2.1
+  - name: HE
+    composition: {He: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 6000.0]
+      data:
+        - [2.5, 0.0, 0.0, 0.0, 0.0, -745.375, 0.928723974]
+        - [2.5, 0.0, 0.0, 0.0, 0.0, -745.375, 0.928723974]
+    transport:
+      model: gas
+      geometry: atom
+      diameter: 2.576
+      well-depth: 10.2
+  - name: HCO
+    composition: {C: 1.0, H: 1.0, O: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 6000.0]
+      data:
+        - [4.2375461, -3.32075257e-03, 1.40030264e-05, -1.34239995e-08,
+        4.37416208e-12, 3872.41185, 3.30834869]
+        - [3.92001542, 2.52279324e-03, -6.71004164e-07, 1.05615948e-10,
+        -7.43798261e-15, 3653.42928, 3.58077056]
+    transport:
+      model: gas
+      geometry: nonlinear
+      diameter: 3.59
+      well-depth: 498.0
+  - name: OHEX
+    composition: {H: 1.0, O: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [300.0, 1000.0, 5000.0]
+      data:
+        - [3.637266, 1.85091e-04, -1.6761646e-06, 2.387202e-09, -8.431442e-13,
+        5.00213e+04, 1.3588605]
+        - [2.88273, 1.0139743e-03, -2.276877e-07, 2.174683e-11, -5.126305e-16,
+        5.0265e+04, 5.595712]
+    transport:
+      model: gas
+      geometry: linear
+      diameter: 2.75
+      well-depth: 80.0
+  - name: AR
+    composition: {Ar: 1.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 6000.0]
+      data:
+        - [2.5, 0.0, 0.0, 0.0, 0.0, -745.375, 4.37967491]
+        - [2.5, 0.0, 0.0, 0.0, 0.0, -745.375, 4.37967491]
+    transport:
+      model: gas
+      geometry: atom
+      diameter: 3.33
+      well-depth: 136.5
+  - name: N2
+    composition: {N: 2.0}
+    thermo:
+      model: NASA7
+      temperature-ranges: [200.0, 1000.0, 6000.0]
+      data:
+        - [3.53100528, -1.23660988e-04, -5.02999433e-07, 2.43530612e-09,
+        -1.40881235e-12, -1046.97628, 2.96747038]
+        - [2.95257637, 1.3969004e-03, -4.92631603e-07, 7.86010195e-11,
+        -4.60755204e-15, -923.948688, 5.87188762]
+    transport:
+      model: gas
+      geometry: linear
+      diameter: 3.621
+      well-depth: 97.53
+      polarizability: 1.76
+      rotational-relaxation: 4.0
+reactions:
+  - equation: CO + FEC4O4 <=> FEC5O5
+    rate-constant: {A: 1.52e+46, b: -12.3, Ea: 3.969324453906357e+07}
+  - equation: CO + FEC3O3 <=> FEC4O4
+    rate-constant: {A: 4.67e+32, b: -7.6, Ea: 1.849136486277281e+07}
+  - equation: CO + FEC2O2 <=> FEC3O3
+    rate-constant: {A: 8.43e+35, b: -8.9, Ea: 1.909832063389799e+07}
+  - equation: CO + FECO <=> FEC2O2
+    rate-constant: {A: 3.79e+30, b: -7.1, Ea: 1.391009596017037e+07}
+  - equation: CO + FE <=> FECO
+    rate-constant: {A: 1.64e+11, b: -2.1, Ea: 2.635684649954577e+06}
+  - equation: FE + FEC3O3 <=> CO + FE2C2O2
+    rate-constant: {A: 5.39e+09, b: 0.5, Ea: 0.0}
+  - equation: FE2 + FEC3O3 <=> CO + FE3C2O2
+    rate-constant: {A: 5.57e+09, b: 0.5, Ea: 0.0}
+  - equation: FEC3O3 + FECO <=> CO + FE2C3O3
+    rate-constant: {A: 7.87e+09, b: 0.5, Ea: 0.0}
+  - equation: FE + FEC2O2 <=> CO + FE2CO
+    rate-constant: {A: 5.76e+09, b: 0.5, Ea: 0.0}
+  - equation: FE2 + FEC2O2 <=> CO + FE3CO
+    rate-constant: {A: 5.14e+09, b: 0.5, Ea: 0.0}
+  - equation: FE3 + FEC2O2 <=> CO + FE4CO
+    rate-constant: {A: 4.93e+09, b: 0.5, Ea: 0.0}
+  - equation: FE4 + FEC2O2 <=> CO + FE5CO
+    rate-constant: {A: 4.97e+09, b: 0.5, Ea: 0.0}
+  - equation: FE5 + FEC2O2 <=> CO + FE6CO
+    rate-constant: {A: 5.11e+09, b: 0.5, Ea: 0.0}
+  - equation: FE6 + FEC2O2 <=> CO + FE7CO
+    rate-constant: {A: 5.25e+09, b: 0.5, Ea: 0.0}
+  - equation: FEC2O2 + FECO <=> CO + FE2C2O2
+    rate-constant: {A: 8.23e+09, b: 0.5, Ea: 0.0}
+  - equation: FE2CO + FEC2O2 <=> CO + FE3C2O2
+    rate-constant: {A: 6.09e+09, b: 0.5, Ea: 0.0}
+  - equation: 2 FEC2O2 <=> CO + FE2C3O3
+    rate-constant: {A: 6.42e+09, b: 0.5, Ea: 0.0}
+  - equation: CO + FE2C2O2 <=> FE2C3O3
+    rate-constant: {A: 5.98e+22, b: -5.3, Ea: 0.0}
+  - equation: FE + FE2C2O2 <=> CO + FE3CO
+    rate-constant: {A: 2.82e+09, b: 0.5, Ea: 0.0}
+  - equation: FE2 + FE2C2O2 <=> CO + FE4CO
+    rate-constant: {A: 2.84e+09, b: 0.5, Ea: 0.0}
+  - equation: FE2C2O2 + FE3 <=> CO + FE5CO
+    rate-constant: {A: 2.41e+09, b: 0.5, Ea: 0.0}
+  - equation: FE2C2O2 + FE4 <=> CO + FE6CO
+    rate-constant: {A: 2.05e+09, b: 0.5, Ea: 0.0}
+  - equation: FE2C2O2 + FE5 <=> CO + FE7CO
+    rate-constant: {A: 2.27e+09, b: 0.5, Ea: 0.0}
+  - equation: FE2C2O2 + FECO <=> CO + FE3C2O2
+    rate-constant: {A: 4.67e+09, b: 0.5, Ea: 0.0}
+  - equation: FE + FE3C2O2 <=> CO + FE4CO
+    rate-constant: {A: 7.78e+09, b: 0.5, Ea: 0.0}
+  - equation: FE + FE2C3O3 <=> CO + FE3C2O2
+    rate-constant: {A: 5.6e+09, b: 0.5, Ea: 0.0}
+  - equation: FE + FECO <=> FE2CO
+    rate-constant: {A: 5.95e+27, b: -5.8, Ea: 1.244675053937540e+07}
+  - equation: 2 FECO <=> CO + FE2CO
+    rate-constant: {A: 6.84e+09, b: 0.5, Ea: 0.0}
+  - equation: FE + FECO <=> CO + FE2
+    rate-constant: {A: 5.55e+09, b: 0.5, Ea: 2.910061916353634e+04}
+  - equation: FE2 + FECO <=> CO + FE3
+    rate-constant: {A: 2.68e+09, b: 0.5, Ea: 0.0}
+  - equation: FE3 + FECO <=> CO + FE4
+    rate-constant: {A: 2.57e+09, b: 0.5, Ea: 0.0}
+  - equation: FE4 + FECO <=> CO + FE5
+    rate-constant: {A: 2.58e+09, b: 0.5, Ea: 0.0}
+  - equation: FE5 + FECO <=> CO + FE6
+    rate-constant: {A: 2.69e+09, b: 0.5, Ea: 0.0}
+  - equation: FE6 + FECO <=> CO + FE7
+    rate-constant: {A: 2.78e+09, b: 0.5, Ea: 0.0}
+  - equation: CO + FE2 <=> FE2CO
+    rate-constant: {A: 5.3e+22, b: -4.9, Ea: 8.904789464042122e+06}
+  - equation: CO + FE2CO <=> FE2C2O2
+    rate-constant: {A: 5.0e+29, b: -7.4, Ea: 1.064251215123615e+07}
+  - equation: FE + FE2CO <=> CO + FE3
+    rate-constant: {A: 3.07e+09, b: 0.5, Ea: 0.0}
+  - equation: FE2 + FE2CO <=> CO + FE4
+    rate-constant: {A: 2.94e+09, b: 0.5, Ea: 0.0}
+  - equation: FE2CO + FE3 <=> CO + FE5
+    rate-constant: {A: 1.01e+10, b: 0.5, Ea: 0.0}
+  - equation: FE2CO + FE4 <=> CO + FE6
+    rate-constant: {A: 1.19e+10, b: 0.5, Ea: 0.0}
+  - equation: FE2CO + FE5 <=> CO + FE7
+    rate-constant: {A: 1.24e+10, b: 0.5, Ea: 0.0}
+  - equation: FE2CO + FECO <=> CO + FE3CO
+    rate-constant: {A: 4.19e+09, b: 0.5, Ea: 0.0}
+  - equation: 2 FE2CO <=> CO + FE4CO
+    rate-constant: {A: 5.06e+09, b: 0.5, Ea: 0.0}
+  - equation: CO + FE3 <=> FE3CO
+    rate-constant: {A: 7.95e+25, b: -6.3, Ea: 9.428600608985774e+06}
+  - equation: CO + FE3CO <=> FE3C2O2
+    rate-constant: {A: 6.41e+21, b: -4.8, Ea: 8.480751870516306e+05}
+  - equation: FE + FE3CO <=> CO + FE4
+    rate-constant: {A: 2.23e+09, b: 0.5, Ea: 0.0}
+  - equation: FE2 + FE3CO <=> CO + FE5
+    rate-constant: {A: 1.79e+09, b: 0.5, Ea: 0.0}
+  - equation: FE3 + FE3CO <=> CO + FE6
+    rate-constant: {A: 1.45e+09, b: 0.5, Ea: 0.0}
+  - equation: FE3CO + FE4 <=> CO + FE7
+    rate-constant: {A: 1.22e+09, b: 0.5, Ea: 0.0}
+  - equation: FE3CO + FECO <=> CO + FE4CO
+    rate-constant: {A: 3.52e+09, b: 0.5, Ea: 0.0}
+  - equation: CO + FE4 <=> FE4CO
+    rate-constant: {A: 1.5e+33, b: -8.4, Ea: 1.344448605355379e+07}
+  - equation: FE + FE4CO <=> CO + FE5
+    rate-constant: {A: 1.89e+09, b: 0.5, Ea: 0.0}
+  - equation: FE2 + FE4CO <=> CO + FE6
+    rate-constant: {A: 1.65e+09, b: 0.5, Ea: 0.0}
+  - equation: FE3 + FE4CO <=> CO + FE7
+    rate-constant: {A: 1.18e+09, b: 0.5, Ea: 0.0}
+  - equation: CO + FE5 <=> FE5CO
+    rate-constant: {A: 3.87e+36, b: -9.4, Ea: 5.960638250954058e+07}
+  - equation: FE + FE5CO <=> CO + FE6
+    rate-constant: {A: 1.97e+09, b: 0.5, Ea: 0.0}
+  - equation: FE2 + FE5CO <=> CO + FE7
+    rate-constant: {A: 1.48e+09, b: 0.5, Ea: 0.0}
+  - equation: CO + FE6 <=> FE6CO
+    rate-constant: {A: 1.45e+30, b: -7.2, Ea: 8.472437407898152e+06}
+  - equation: FE + FE6CO <=> CO + FE7
+    rate-constant: {A: 1.94e+09, b: 0.5, Ea: 0.0}
+  - equation: CO + FE7 <=> FE7CO
+    rate-constant: {A: 5.1e+18, b: -4.0, Ea: 0.0}
+  - equation: 2 FE + M <=> FE2 + M
+    type: three-body
+    rate-constant: {A: 7.89e+11, b: -0.52, Ea: 6.235846963614930e+04}
+  - equation: FE + FE2 <=> FE3
+    rate-constant: {A: 4.6e+20, b: -4.1, Ea: 7.1836957020844e+06}
+  - equation: FE + FE3 <=> FE4
+    rate-constant: {A: 1.94e+27, b: -6.2, Ea: 1.213080095988558e+07}
+  - equation: FE + FE4 <=> FE5
+    rate-constant: {A: 1.58e+35, b: -8.6, Ea: 2.027897432567576e+07}
+  - equation: FE + FE5 <=> FE6
+    rate-constant: {A: 2.81e+37, b: -8.8, Ea: 2.496001677969603e+07}
+  - equation: FE + FE6 <=> FE7
+    rate-constant: {A: 1.49e+31, b: -6.6, Ea: 2.095244579774617e+07}
+  - equation: 2 FE2 <=> FE4
+    rate-constant: {A: 1.09e+25, b: -5.0, Ea: 1.177327906730499e+07}
+  - equation: 2 FE2 <=> FE + FE3
+    rate-constant: {A: 3.41e+09, b: 0.5, Ea: 0.0}
+  - equation: FE2 + FE3 <=> FE5
+    rate-constant: {A: 4.71e+30, b: -7.1, Ea: 1.573096327354593e+07}
+  - equation: FE2 + FE3 <=> FE + FE4
+    rate-constant: {A: 6.91e+09, b: 0.4, Ea: 4.074086682895088e+05}
+  - equation: FE2 + FE4 <=> FE6
+    rate-constant: {A: 4.72e+34, b: -8.1, Ea: 2.147625694268982e+07}
+  - equation: FE2 + FE4 <=> 2 FE3
+    rate-constant: {A: 4.65e+17, b: -1.8, Ea: 3.243471867341579e+07}
+  - equation: FE2 + FE4 <=> FE + FE5
+    rate-constant: {A: 1.0e+10, b: 0.3, Ea: 6.069557711251866e+05}
+  - equation: FE2 + FE5 <=> FE7
+    rate-constant: {A: 2.43e+24, b: -4.7, Ea: 1.562287525950994e+07}
+  - equation: FE2 + FE5 <=> FE + FE6
+    rate-constant: {A: 3.45e+09, b: 0.5, Ea: 2.494338785445972e+05}
+  - equation: FE2 + FE5 <=> FE3 + FE4
+    rate-constant: {A: 7.79e+22, b: -3.1, Ea: 6.445371421592392e+07}
+  - equation: 2 FE3 <=> FE6
+    rate-constant: {A: 5.27e+35, b: -8.8, Ea: 1.987156565738625e+07}
+  - equation: 2 FE3 <=> FE + FE5
+    rate-constant: {A: 6.63e+12, b: -0.7, Ea: 3.267583808934224e+06}
+  - equation: FE3 + FE4 <=> FE7
+    rate-constant: {A: 8.84e+34, b: -8.1, Ea: 2.318072177941123e+07}
+  - equation: FE3 + FE4 <=> FE + FE6
+    rate-constant: {A: 8.98e+11, b: -0.4, Ea: 2.735458201372416e+06}
+  - equation: FE + O + M <=> FEO + M
+    type: three-body
+    rate-constant: {A: 1.0e+11, b: 0.0, Ea: 0.0}
+  - equation: FE + OH + M <=> FEOH + M
+    type: three-body
+    rate-constant: {A: 1.0e+11, b: 0.0, Ea: 0.0}
+  - equation: FE + H + M <=> FEH + M
+    type: three-body
+    rate-constant: {A: 1.0e+09, b: 0.0, Ea: 0.0}
+  - equation: FEOH + H <=> FEO + H2
+    rate-constant: {A: 3.0e+10, b: 0.0, Ea: 6.651570094522593e+06}
+  - equation: FEO + H2O <=> FEO2H2
+    rate-constant: {A: 5.4e+09, b: 0.0, Ea: 0.0}
+  - equation: FEO2H2 + H <=> FEOH + H2O
+    rate-constant: {A: 6.6e+10, b: 0.0, Ea: 2.494338785445972e+06}
+  - equation: FE + O2 + M <=> FEO2 + M
+    type: three-body
+    rate-constant: {A: 1.76e+20, b: -2.6, Ea: 2.494338785445972e+07}
+  - equation: FEO + O2 <=> FEO2 + O
+    rate-constant: {A: 6.3e+08, b: 0.4, Ea: 6.817859346885657e+07}
+  - equation: FE + O2 <=> FEO + O
+    rate-constant: {A: 8.07e+11, b: 0.022, Ea: 9.332984288877013e+07}
+  - equation: FEO + O + M <=> FEO2 + M
+    type: three-body
+    rate-constant: {A: 1.0e+10, b: 0.0, Ea: 0.0}
+  - equation: FEO + H + M <=> FEOH + M
+    type: three-body
+    rate-constant: {A: 1.0e+11, b: 0.0, Ea: 0.0}
+  - equation: FEO + OH + M <=> FEOOH + M
+    type: three-body
+    rate-constant: {A: 5.0e+11, b: 0.0, Ea: 0.0}
+  - equation: FEO + H <=> FE + OH
+    rate-constant: {A: 1.0e+11, b: 0.0, Ea: 2.510967710682279e+07}
+  - equation: FE + H2O <=> FEO + H2
+    rate-constant: {A: 1.0e+10, b: 0.0, Ea: 9.395342758513162e+07}
+  - equation: FEO2 + H + M <=> FEOOH + M
+    type: three-body
+    rate-constant: {A: 1.0e+11, b: 0.0, Ea: 0.0}
+  - equation: FEO2 + H <=> FEO + OH
+    rate-constant: {A: 1.0e+11, b: 0.0, Ea: 6.277419276705696e+07}
+  - equation: FEO2 + OH <=> FEOH + O2
+    rate-constant: {A: 1.0e+10, b: 0.0, Ea: 5.021935421364558e+07}
+  - equation: FEOH + O + M <=> FEOOH + M
+    type: three-body
+    rate-constant: {A: 1.0e+12, b: 0.0, Ea: 0.0}
+  - equation: FEOH + OH <=> FEO2H2
+    rate-constant: {A: 6.0e+08, b: 0.0, Ea: 0.0}
+  - equation: FEOH + OH <=> FEO + H2O
+    rate-constant: {A: 5.0e+08, b: 0.0, Ea: 8.314462618153241e+06}
+  - equation: FEOH + O <=> FE + HO2
+    rate-constant: {A: 3.0e+10, b: 0.0, Ea: 8.787555541126160e+07}
+  - equation: FEOH + O <=> FEO + OH
+    rate-constant: {A: 5.0e+10, b: 0.0, Ea: 6.277419276705697e+06}
+  - equation: FEOH + H <=> FE + H2O
+    rate-constant: {A: 1.2e+09, b: 0.0, Ea: 5.021935421364557e+06}
+  - equation: FEOOH + H + M <=> FEO2H2 + M
+    type: three-body
+    rate-constant: {A: 1.0e+10, b: 0.0, Ea: 0.0}
+  - equation: FEOOH + H <=> FEO + H2O
+    rate-constant: {A: 2.0e+10, b: 0.0, Ea: 0.0}
+  - equation: FEOOH + H <=> FEO2 + H2
+    rate-constant: {A: 5.0e+10, b: 0.0, Ea: 4.182174696931080e+06}
+  - equation: FEOOH + H <=> FEOH + OH
+    rate-constant: {A: 4.0e+10, b: 0.0, Ea: 8.372663856480313e+06}
+  - equation: FEOOH + OH <=> FEOH + HO2
+    rate-constant: {A: 3.0e+10, b: 0.0, Ea: 8.368506625171237e+07}
+  - equation: FEOOH + OH <=> FEO2 + H2O
+    rate-constant: {A: 5.0e+10, b: 0.0, Ea: 0.0}
+  - equation: FEOOH + O <=> FEOH + O2
+    rate-constant: {A: 5.0e+10, b: 0.0, Ea: 0.0}
+  - equation: FEOOH + O <=> FEO + HO2
+    rate-constant: {A: 1.0e+10, b: 0.0, Ea: 5.858370360750774e+07}
+  - equation: FEOOH + O <=> FEO2 + OH
+    rate-constant: {A: 5.0e+10, b: 0.0, Ea: 0.0}
+  - equation: FEO2H2 + OH <=> FEOOH + H2O
+    rate-constant: {A: 1.0e+10, b: 0.0, Ea: 7.532071685785021e+07}
+  - equation: FEH + O + M <=> FEOH + M
+    type: three-body
+    rate-constant: {A: 1.0e+09, b: 0.0, Ea: 0.0}
+  - equation: FEH + O2 + M <=> FEOOH + M
+    type: three-body
+    rate-constant: {A: 1.0e+09, b: 0.0, Ea: 0.0}
+  - equation: FEH + O2 <=> FEOH + O
+    rate-constant: {A: 1.0e+11, b: 0.0, Ea: 4.184669035716526e+07}
+  - equation: FEH + H <=> FE + H2
+    rate-constant: {A: 5.0e+10, b: 0.0, Ea: 0.0}
+  - equation: FEH + O <=> FE + OH
+    rate-constant: {A: 1.0e+11, b: 0.0, Ea: 0.0}
+  - equation: FEH + OH <=> FE + H2O
+    rate-constant: {A: 1.0e+11, b: 0.0, Ea: 0.0}
+  - equation: CO2 + FE <=> CO + FEO
+    rate-constant: {A: 3.236e+11, b: 0.0, Ea: 1.247169392722986e+08}
+  - equation: CO2 + FEO <=> CO + FEO2
+    rate-constant: {A: 3.98e+12, b: 0.0, Ea: 1.912326402175245e+08}
+  - equation: FEO + FEO2H2 => FE2OOOH + H
+    rate-constant: {A: 1.2e+08, b: 0.0, Ea: 0.0}
+  - equation: 2 FEO2H2 => FE2OO2H2 + H2O
+    rate-constant: {A: 8.5e+09, b: 0.0, Ea: 0.0}
+  - equation: FE2OO2H2 => FE2OOOH + H
+    rate-constant: {A: 1.0e+05, b: 0.0, Ea: 0.0}
+  - equation: FE2OOOH + OH => FE2O3(s) + H2O
+    rate-constant: {A: 3.0e+09, b: 0.0, Ea: 0.0}
+  - equation: FE2O3(s) + 3 H2 => 2 FE + 3 H2O
+    rate-constant: {A: 5.0e+15, b: 0.0, Ea: 2.510967710682279e+07}
+  - equation: 3 CO + FE2O3(s) => 3 CO2 + 2 FE
+    rate-constant: {A: 1.0e+15, b: 0.0, Ea: 8.372663856480313e+06}
+  - equation: H + O2 <=> O + OH
+    rate-constant: {A: 5.0712e+12, b: -0.48596, Ea: 6.748101005519351e+07}
+  - equation: H2 + O <=> H + OH
+    rate-constant: {A: 1255.4, b: 2.27039, Ea: 2.911059651867812e+07}
+  - equation: H2 + OH <=> H + H2O
+    rate-constant: {A: 1.3193e+04, b: 1.87803, Ea: 1.318507481986741e+07}
+  - equation: 2 OH <=> H2O + O
+    rate-constant: {A: 84.999, b: 2.26419, Ea: -7.468299757503785e+06}
+  - equation: 2 H + M <=> H2 + M
+    type: three-body
+    rate-constant: {A: 4.9806e+12, b: -1.21273, Ea: 2.561020775643561e+06}
+    efficiencies: {AR: 1.0, CO: 1.9, CO2: 3.8, H2: 2.5, H2O: 12.0, HE: 0.83, O2: 1.0}
+  - equation: 2 O + M <=> O2 + M
+    type: three-body
+    rate-constant: {A: 6.165e+09, b: -0.5, Ea: 0.0}
+    efficiencies: {AR: 0.83, CO: 1.9, CO2: 3.8, H2: 2.5, H2O: 12.0, HE: 0.83}
+  - equation: H + O + M <=> OH + M
+    type: three-body
+    rate-constant: {A: 4.714e+12, b: -1.0, Ea: 0.0}
+    efficiencies: {AR: 0.75, CO: 1.5, CO2: 2.0, H2: 2.5, H2O: 12.0, HE: 0.75, O2: 1.0}
+  - equation: H + OH + M <=> H2O + M
+    type: three-body
+    rate-constant: {A: 1.4818e+18, b: -2.53792, Ea: 5.054195536322992e+05}
+    efficiencies: {AR: 0.38, CO: 1.9, CO2: 3.8, H2: 2.5, H2O: 12.0, HE: 0.44, O2: 1.0}
+  - equation: H + O2 (+M) <=> HO2 (+M)
+    type: falloff
+    low-P-rate-constant: {A: 5.2669e+13, b: -1.37367, Ea: 0.0}
+    high-P-rate-constant: {A: 4.65e+09, b: 0.44, Ea: 0.0}
+    Troe: {A: 0.67, T3: 1.0e-30, T1: 1.0e+30, T2: 1.0e+30}
+    efficiencies: {AR: 0.474, CO: 1.9, CO2: 3.8, H2: 1.511, H2O: 11.372, HE: 0.65,
+    O2: 1.0}
+  - equation: H + HO2 <=> H2 + O2
+    rate-constant: {A: 2123.1, b: 2.1133, Ea: -6.798569793611541e+06}
+  - equation: H + HO2 <=> 2 OH
+    rate-constant: {A: 5.7734e+10, b: 0.0, Ea: 7.156257975444493e+05}
+  - equation: HO2 + O <=> O2 + OH
+    rate-constant: {A: 3.25e+10, b: 0.0, Ea: 0.0}
+  - equation: HO2 + OH <=> H2O + O2
+    rate-constant: {A: 9.584e+08, b: 0.42008, Ea: -3.969324453906357e+06}
+  - equation: 2 HO2 <=> H2O2 + O2
+    rate-constant: {A: 1.3e+08, b: 0.0, Ea: -6.820603119549648e+06}
+    duplicate: true
+  - equation: 2 HO2 <=> H2O2 + O2
+    rate-constant: {A: 1.6048e+12, b: 0.0, Ea: 6.506565866462e+07}
+    duplicate: true
+  - equation: 2 OH (+M) <=> H2O2 (+M)
+    type: falloff
+    low-P-rate-constant: {A: 1.9928e+12, b: -1.17797, Ea: -1.787867211244110e+07}
+    high-P-rate-constant: {A: 214.8, b: 2.3219, Ea: -1.423693748569e+07}
+    Troe: {A: 0.43, T3: 1.0e-30, T1: 1.0e+30, T2: 1.0e+30}
+    efficiencies: {AR: 0.67, CO: 1.87, CO2: 1.07, H2: 2.47, H2O: 5.0, H2O2: 5.13,
+    HE: 0.43, O2: 0.8}
+  - equation: H + H2O2 <=> H2O + OH
+    rate-constant: {A: 2.41e+10, b: 0.0, Ea: 1.661221316644399e+07}
+  - equation: H + H2O2 <=> H2 + HO2
+    rate-constant: {A: 9.7543e+16, b: -1.92495, Ea: 3.943882198294808e+07}
+  - equation: H2O2 + O <=> HO2 + OH
+    rate-constant: {A: 9550.0, b: 2.0, Ea: 1.661221316644399e+07}
+  - equation: H2O2 + OH <=> H2O + HO2
+    rate-constant: {A: 1.74e+09, b: 0.0, Ea: 1.330646597409245e+06}
+    duplicate: true
+  - equation: H2O2 + OH <=> H2O + HO2
+    rate-constant: {A: 7.59e+10, b: 0.0, Ea: 3.041663230673764e+07}
+    duplicate: true
+  - equation: CO + O (+M) <=> CO2 (+M)
+    type: falloff
+    low-P-rate-constant: {A: 1.173e+18, b: -2.79, Ea: 1.7536947698835e+07}
+    high-P-rate-constant: {A: 1.362e+07, b: 0.0, Ea: 9.975692249260258e+06}
+    efficiencies: {AR: 0.7, CO: 1.75, CO2: 3.6, H2: 2.0, H2O: 12.0, HE: 0.7}
+  - equation: CO + O2 <=> CO2 + O
+    rate-constant: {A: 2.8865e+09, b: 0.0, Ea: 1.995886751487685e+08}
+  - equation: CO + OH <=> CO2 + H
+    rate-constant: {A: 16.596, b: 2.22171, Ea: -5.776389759335782e+06}
+  - equation: CO + HO2 <=> CO2 + OH
+    rate-constant: {A: 1.5144e+04, b: 1.67957, Ea: 7.598337952851702e+07}
+  - equation: HCO (+M) <=> CO + H (+M)
+    type: falloff
+    low-P-rate-constant: {A: 4.9426e+07, b: 0.95965, Ea: 6.126012912429126e+07}
+    high-P-rate-constant: {A: 4.93e+16, b: -0.93, Ea: 8.253767041040722e+07}
+    Troe: {A: 0.852, T3: 51.4, T1: 3570.0, T2: 3420.0}
+    efficiencies: {AR: 0.55, CO: 1.5, CO2: 2.0, H2: 2.0, H2O: 12.0, HE: 0.786, O2: 1.0}
+  - equation: HCO + O2 <=> CO + HO2
+    rate-constant: {A: 7.58e+09, b: 0.0, Ea: 1.715606216629740e+06}
+  - equation: H + HCO <=> CO + H2
+    rate-constant: {A: 6.4126e+10, b: 0.0, Ea: 0.0}
+  - equation: HCO + O <=> CO + OH
+    rate-constant: {A: 3.02e+10, b: 0.0, Ea: 0.0}
+  - equation: HCO + O <=> CO2 + H
+    rate-constant: {A: 3.0e+10, b: 0.0, Ea: 0.0}
+  - equation: HCO + OH <=> CO + H2O
+    rate-constant: {A: 1.02e+11, b: 0.0, Ea: 0.0}
+  - equation: HCO + HO2 => CO2 + H + OH
+    rate-constant: {A: 3.0e+10, b: 0.0, Ea: 0.0}
+  - equation: 2 HCO => 2 CO + H2
+    rate-constant: {A: 3.0e+09, b: 0.0, Ea: 0.0}
+  - equation: H + O + M <=> OHEX + M
+    type: three-body
+    rate-constant: {A: 1.5e+07, b: 0.0, Ea: 2.500200481591770e+07}
+    efficiencies: {AR: 0.35, H2: 1.0, H2O: 6.5, N2: 0.4, O2: 0.4}
+  - equation: H2O + OHEX <=> H2O + OH
+    rate-constant: {A: 5.93e+09, b: 0.5, Ea: -3.598582565762904e+06}
+  - equation: H2 + OHEX <=> H2 + OH
+    rate-constant: {A: 2.95e+09, b: 0.5, Ea: -1.857866672026342e+06}
+  - equation: N2 + OHEX <=> N2 + OH
+    rate-constant: {A: 1.08e+08, b: 0.5, Ea: -5.197038004102864e+06}
+  - equation: OH + OHEX <=> 2 OH
+    rate-constant: {A: 6.01e+09, b: 0.5, Ea: -3.196910876679921e+06}
+  - equation: H + OHEX <=> H + OH
+    rate-constant: {A: 1.31e+09, b: 0.5, Ea: -6.988305830557799e+05}
+  - equation: AR + OHEX <=> AR + OH
+    rate-constant: {A: 1.69e+09, b: 0.0, Ea: 1.730264614225544e+07}
+  - equation: OHEX => OH
+    rate-constant: {A: 1.45e+06, b: 0.0, Ea: 0.0}
+  - equation: O2 + OHEX <=> O2 + OH
+    rate-constant: {A: 2.1e+09, b: 0.5, Ea: -2.000127127422944e+06}
+  - equation: CO2 + OHEX <=> CO2 + OH
+    rate-constant: {A: 2.75e+09, b: 0.5, Ea: -4.050556753685715e+06}
+  - equation: CO + OHEX <=> CO + OH
+    rate-constant: {A: 3.23e+09, b: 0.5, Ea: -3.293109209171954e+06}

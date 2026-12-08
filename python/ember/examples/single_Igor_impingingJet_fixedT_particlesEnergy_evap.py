@@ -27,7 +27,7 @@ sys.argv = sys.argv[:1]
 import single_Igor_impingingJet_fixedT_particlesEnergy as case
 
 conf = case.conf
-conf.paths.outputDir.value = ('run/single_Igor/single_Igor_impingingJet_fixedT_particlesEnergy_'
+conf.paths.outputDir.value = ('run/single_Igor/particles/single_Igor_impingingJet_fixedT_particlesEnergy_'
                               + ('evap' if evaporation else 'noevap')
                               + ('_prescribedOF' if ofdH else '_prescribed0' if prescribed else '')
                               + (f'_HOH{HOH[0]:+g}' if HOH else '')

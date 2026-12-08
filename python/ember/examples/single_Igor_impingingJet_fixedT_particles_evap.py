@@ -18,7 +18,7 @@ sys.argv = sys.argv[:1]
 import single_Igor_impingingJet_fixedT_particles as case
 
 conf = case.conf
-conf.paths.outputDir.value = ('run/single_Igor/single_Igor_impingingJet_fixedT_particles_'
+conf.paths.outputDir.value = ('run/single_Igor/particles/single_Igor_impingingJet_fixedT_particles_'
                               + ('evap' if evaporation else 'noevap')
                               + ('_kelvin' if kelvin else ''))
 conf.general.nThreads.value = 5

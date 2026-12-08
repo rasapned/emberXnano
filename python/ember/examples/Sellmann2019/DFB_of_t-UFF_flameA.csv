@@ -1,0 +1,11 @@
+#Sellmann et al., Proc. Combust. Inst. 37 (2019) 1241, flame A, up-firing (UFF, Duisburg), unperturbed simulation:
+#centre-line distance from the burner vs residence time, Fig. 5 (square marker centres, +-0.3 mm, +-0.1 ms;
+#markers below 30 mm overlap the other curves). The time axis starts at ~2.3 ms (DFB = 0 there), not 0.
+#"t [s]","x [m]"
+0.01967,0.03735
+0.02500,0.04498
+0.03122,0.05229
+0.03822,0.05992
+0.04622,0.06723
+0.05500,0.07486
+0.06433,0.08217

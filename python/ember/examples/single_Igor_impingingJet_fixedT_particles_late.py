@@ -21,7 +21,7 @@ import single_Igor_impingingJet_fixedT_particlesEnergy as case
 from ember import Particles, NucleationChannel
 
 conf = case.conf
-conf.paths.outputDir.value = 'run/single_Igor/single_Igor_impingingJet_fixedT_particles_late'
+conf.paths.outputDir.value = 'run/single_Igor/particles/single_Igor_impingingJet_fixedT_particles_late'
 conf.general.nThreads.value = 6
 conf.particles.name.value = 'early'
 

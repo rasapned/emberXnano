@@ -1,0 +1,24 @@
+#Sellmann et al., Proc. Combust. Inst. 37 (2019) 1241, flame A, up-firing (UFF, Duisburg), unperturbed simulation:
+#centre-line axial velocity, Fig. 4 (square marker centres by template matching, +-0.01 m/s; markers every
+#3.737 mm; 0-11 mm overlap the DFF/UFFT markers, +-0.05 m/s; x = 0 square 0.95 m/s vs DFF triangle 0.82 m/s).
+#Beyond 67 mm see DFB_of_t-UFF_flameA.csv (u = dx/dt: 0.87 m/s at 71 mm, 0.78 m/s at 78.5 mm).
+#"x [m]","Ux [m/s]"
+0.00000,0.947
+0.00374,1.944
+0.00747,2.589
+0.01121,2.782
+0.01494,2.724
+0.01869,2.535
+0.02243,2.305
+0.02612,2.095
+0.02987,1.894
+0.03361,1.718
+0.03736,1.567
+0.04110,1.433
+0.04491,1.324
+0.04859,1.223
+0.05240,1.140
+0.05608,1.064
+0.05989,0.997
+0.06357,0.947
+0.06726,0.905
